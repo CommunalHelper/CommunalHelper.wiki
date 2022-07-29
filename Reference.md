@@ -68,6 +68,7 @@
 - [Redless Berry Collection](#redless-berry-collection)
 - [Cloudscape Color Transition](#cloudscape-color-transition)
 - [Cloudscape Lightning Configuration](#cloudscape-lightning-configuration)
+- [Cloudscape](#cloudscape)
 
 </details>
 
@@ -1006,7 +1007,8 @@ Please note that these images will be recolored in-game and so they must prefera
 
 **Lightning MinDuration**: The minimum duration of a lightning occurring on a cloud.
 
-**Lightning MaxDuration**: The minimum duration of a lightning occurring on a cloud.
+**Lightning MaxDuration**: The maximum duration of a lightning occurring on a cloud.
 
 **Lightning Intensity**: A value between zero and one that determines how strong a cloud with lightning can flash.
 
+## Cloudscape
