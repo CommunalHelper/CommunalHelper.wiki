@@ -34,6 +34,7 @@
 - [Connected Zip Mover](#connected-zip-mover)
 - [Connected Swap Block](#connected-swap-block)
 - [Connected Move Block](#connected-move-block)
+- [Connected Temple Cracked Block](#connected-temple-cracked-block)
 - [Equation Move Block](#equation-move-block)
 - [Bouncy Panel](#bouncy-panel)
 - [Dash Collision Panel](#dash-collision-panel)
@@ -590,6 +591,12 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **Break Color**: The color of the arrow when breaking.
 
 **Outline**: Gives this Move Block an outline.
+
+## Connected Temple Cracked Block
+*`CommunalHelper/ConnectedTempleCrackedBlock`*
+
+- ### Connected Temple Cracked Block (Persistent)
+**Persistent**: Persistent blocks will stay broken after dying or leaving the room.
 
 ## Equation Move Block
 *`CommunalHelper/EquationMoveBlock`*
