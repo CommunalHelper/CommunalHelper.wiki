@@ -931,6 +931,9 @@ Please note that these images will be recolored in-game and so they must prefera
 ## Player Seeker Barrier
 *`CommunalHelper/PlayerSeekerBarrier`*
 
+- ### Player Seeker Barrier (Spiky)
+**Spiky**: Whether the edges of this barrier act like spikes.
+
 ## Dash State Trigger
 *`CommunalHelper/DashStateTrigger`*
 
