@@ -931,8 +931,21 @@ Please note that these images will be recolored in-game and so they must prefera
 ## Player Seeker Barrier
 *`CommunalHelper/PlayerSeekerBarrier`*
 
-- ### Player Seeker Barrier (Spiky)
-**Spiky**: Whether the edges of this barrier act like spikes.
+- ### Player Seeker Barrier (No spikes)
+- ### Player Seeker Barrier (All spikes)
+- ### Player Seeker Barrier (Up spikes)
+- ### Player Seeker Barrier (Down spikes)
+- ### Player Seeker Barrier (Left spikes)
+- ### Player Seeker Barrier (Right spikes)
+**Spike Up**: Whether the top edge of this barrier acts like spikes.
+
+**Spike Down**: Whether the bottom edge of this barrier acts like spikes.
+
+**Spike Left**: Whether the left edge of this barrier acts like spikes.
+
+**Spike Right**: Whether the right edge of this barrier acts like spikes.
+
+**Spiky**: [DEPRECATED] Whether all edges of this barrier act like spikes.
 
 ## Dash State Trigger
 *`CommunalHelper/DashStateTrigger`*
