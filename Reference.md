@@ -61,6 +61,7 @@
 - [Dream Strawberry](#dream-strawberry)
 - [Seeker Dash Refill](#seeker-dash-refill)
 - [Player Seeker Barrier](#player-seeker-barrier)
+- [Shielded Refill](#shielded-refill)
 - [Dash State Trigger](#dash-state-trigger)
 - [Music Param Trigger](#music-param-trigger)
 - [Sound Area Trigger](#sound-area-trigger)
@@ -946,6 +947,16 @@ Please note that these images will be recolored in-game and so they must prefera
 **Spike Right**: Whether the right edge of this barrier acts like spikes.
 
 **Spiky**: [DEPRECATED] Whether all edges of this barrier act like spikes.
+
+## Shielded Refill
+*`CommunalHelper/ShieldedRefill`*
+
+- ### Shielded Refill (Two Dashes)
+**Two Dashes**: Whether the refill should give two dashes, instead of one.
+
+**Bubble Repel**: Whether the player should bounce off the bubble.
+
+**One Use**: Whether the refill should not reappear after being collected.
 
 ## Dash State Trigger
 *`CommunalHelper/DashStateTrigger`*
