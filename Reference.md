@@ -145,7 +145,12 @@
 - ### Attached Wall Booster (Left)
 **Left**: Whether the Attached Wall Booster should attach to the left sides of solids.
 
-**Not CoreMode**: Whether the Attached Wall Booster should ignore the current Core Mode and be in Ice Mode.
+**Not CoreMode**: Whether the Attached Wall Booster should ignore the current Core Mode and be in Ice Mode when entering the room.
+This is a legacy option that may not work as expected with different settings for Core Mode Behavior.
+
+**Core ModeBehavior**: How the Attached Wall Booster should interact with the Core Mode.
+If set to Toggle, it will respect the current Core Mode and use the default value if the Core Mode is None.
+If set to Always Hot/Cold, it will completely ignore the Core Mode and always stay in one mode.
 
 **Legacy Boost**: Makes this Attached Wall Booster apply the expected speed boost to the player.
 If disabled, the vertical boost is applied twice if the player isn't moving horizontally, due to a bug that was accidentally introduced in 1.11.2.
