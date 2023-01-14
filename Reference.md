@@ -1037,6 +1037,10 @@ Please note that these images will be recolored in-game and so they must prefera
 
 **Probability**: A number between 0.0 and 1.0 that represents the chance of a lightning strike occurring after each delay.
 
+**Color**: The color of the lightning strikes.
+
+**Flash Color**: The color of the flash.
+
 ## Dash State Trigger
 *`CommunalHelper/DashStateTrigger`*
 
