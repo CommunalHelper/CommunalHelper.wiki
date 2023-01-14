@@ -5,8 +5,11 @@
 - [Dream Refill](#dream-refill)
 - [Dream Jellyfish](#dream-jellyfish)
 - [Dream Booster](#dream-booster)
+- [Segment Dream Booster](#segment-dream-booster)
 - [Curved Dream Booster](#curved-dream-booster)
+- [Segment Booster](#segment-booster)
 - [Curved Booster](#curved-booster)
+- [Held Booster](#held-booster)
 - [Summit Gem](#summit-gem)
 - [Attached Wall Booster](#attached-wall-booster)
 - [Station Block](#station-block)
@@ -62,6 +65,7 @@
 - [Seeker Dash Refill](#seeker-dash-refill)
 - [Player Seeker Barrier](#player-seeker-barrier)
 - [Shielded Refill](#shielded-refill)
+- [Lightning Controller](#lightning-controller)
 - [Dash State Trigger](#dash-state-trigger)
 - [Music Param Trigger](#music-param-trigger)
 - [Sound Area Trigger](#sound-area-trigger)
@@ -70,6 +74,7 @@
 - [Redless Berry Collection](#redless-berry-collection)
 - [Cloudscape Color Transition](#cloudscape-color-transition)
 - [Cloudscape Lightning Configuration](#cloudscape-lightning-configuration)
+- [Stop Lightning Controller Trigger](#stop-lightning-controller-trigger)
 - [Cloudscape](#cloudscape)
 
 </details>
@@ -91,8 +96,13 @@
 **Tutorial**: Whether the entity should show the usage tutorial.
 
 ## Dream Booster
+*`CommunalHelper/DreamBoosterAny`*
+
+- ### Dream Booster (Any Direction)
+## Segment Dream Booster
 *`CommunalHelper/DreamBooster`*
 
+- ### Dream Booster
 - ### Dream Booster (Hidden Path)
 **Hide Path**: Hides the path until the player enters the Dream Booster. Plays an audio cue once when entering.
 
@@ -101,6 +111,8 @@
 * 'Perpendicular lines' draws a single line perpendicular to the path direction.
 * 'Dotted line' draws small lines along the path, regularly leaving gaps.
 * 'Points' draws single pixels.
+
+**Proximity Path**: Whether the path's opacity is influenced by its distance to the player. If disabled, the path is always clearly visible.
 
 ## Curved Dream Booster
 *`CommunalHelper/CurvedDreamBooster`*
@@ -117,6 +129,22 @@
 * 'Dotted line' draws small lines along the path, regularly leaving gaps.
 * 'Points' draws single pixels.
 
+**Proximity Path**: Whether the path's opacity is influenced by its distance to the player. If disabled, the path is always clearly visible.
+
+## Segment Booster
+*`CommunalHelper/SegmentBooster`*
+
+- ### Segment Booster (Hidden Path)
+**Hide Path**: Hides the path until the player enters the Dream Booster. Plays an audio cue once when entering.
+
+**Path Style**: The style of this booster's path.
+* 'Arrows' draws two lines forming the tip of an arrow, and indicates the direction.
+* 'Perpendicular lines' draws a single line perpendicular to the path direction.
+* 'Dotted line' draws small lines along the path, regularly leaving gaps.
+* 'Points' draws single pixels.
+
+**Proximity Path**: Whether the path's opacity is influenced by its distance to the player. If disabled, the path is always clearly visible.
+
 ## Curved Booster
 *`CommunalHelper/CurvedBooster`*
 
@@ -131,6 +159,30 @@
 * 'Perpendicular lines' draws a single line perpendicular to the path direction.
 * 'Dotted line' draws small lines along the path, regularly leaving gaps.
 * 'Points' draws single pixels.
+
+**Proximity Path**: Whether the path's opacity is influenced by its distance to the player. If disabled, the path is always clearly visible.
+
+## Held Booster
+*`CommunalHelper/HeldBooster`*
+
+- ### Held Booster (Green)
+- ### Held Booster (Green, Ticking)
+- ### Held Booster (Purple)
+- ### Held Booster (Purple, Ticking)
+**Path Style**: The style of this booster's path.
+* 'Arrows' draws two lines forming the tip of an arrow, and indicates the direction.
+* 'Perpendicular lines' draws a single line perpendicular to the path direction.
+* 'Dotted line' draws small lines along the path, regularly leaving gaps.
+* 'Points' draws single pixels.
+
+**Proximity Path**: Whether the path's opacity is influenced by its distance to the player. If disabled, the path is always clearly visible.
+
+**Speed**: The speed of this booster. Defaults to 240.0, which is the default booster speed in vanilla Celeste.
+
+**Death Timer**: The maximum time the player can wait before starting a dash. If exceeded, the player is killed.
+Set this option to a negative value to ignore this behavior.
+
+**Blink Sfx**: Whether the booster should play a beep sound every time it blinks when ticking down.
 
 ## Summit Gem
 *`CommunalHelper/CustomSummitGem`*
@@ -963,6 +1015,28 @@ Please note that these images will be recolored in-game and so they must prefera
 
 **One Use**: Whether the refill should not reappear after being collected.
 
+## Lightning Controller
+*`CommunalHelper/LightningController`*
+
+- ### Simple Lightning Controller
+**Min Delay**: The minimum delay between two strikes.
+
+**Max Delay**: The maximum delay between two strikes.
+
+**Startup Delay**: The time waited before any lightning strikes after the controller starts.
+
+**Flash**: The intensity (brightness) of the flash.
+
+**Flash Duration**: The duration of the flash in seconds. Leave at 0 for no flash.
+
+**Depth**: The depth value at which the lightning spawns.
+
+**Shake Amount**: The shake time. Leave at 0 for no shake.
+
+**Sfx**: The sound effect event name played when lightning strikes. Enter `null` for no sound.
+
+**Probability**: A number between 0.0 and 1.0 that represents the chance of a lightning strike occurring after each delay.
+
 ## Dash State Trigger
 *`CommunalHelper/DashStateTrigger`*
 
@@ -1050,4 +1124,8 @@ Please note that these images will be recolored in-game and so they must prefera
 
 **Lightning Intensity**: A value between zero and one that determines how strong a cloud with lightning can flash.
 
+## Stop Lightning Controller Trigger
+*`CommunalHelper/StopLightningControllerTrigger`*
+
+- ### Stop Lightning Controller
 ## Cloudscape
