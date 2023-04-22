@@ -66,6 +66,17 @@
 - [Player Seeker Barrier](#player-seeker-barrier)
 - [Shielded Refill](#shielded-refill)
 - [Lightning Controller](#lightning-controller)
+- [UFO](#ufo)
+- [[Strawberry Jam] Bullet Time Controller](#strawberry-jam-bullet-time-controller)
+- [[Strawberry Jam] Photosensitive Flag Controller](#strawberry-jam-photosensitive-flag-controller)
+- [[Strawberry Jam] Grab Temple Gate](#strawberry-jam-grab-temple-gate)
+- [[Strawberry Jam] Loop Block](#strawberry-jam-loop-block)
+- [[Strawberry Jam] Solar Elevator](#strawberry-jam-solar-elevator)
+- [[Strawberry Jam] Exploding Strawberry](#strawberry-jam-exploding-strawberry)
+- [[Strawberry Jam] Expiring Dash Refill](#strawberry-jam-expiring-dash-refill)
+- [[Strawberry Jam] Air Time Music Controller](#strawberry-jam-air-time-music-controller)
+- [[Strawberry Jam] Wormhole Booster](#strawberry-jam-wormhole-booster)
+- [[Strawberry Jam] Show Hitbox Trigger](#strawberry-jam-show-hitbox-trigger)
 - [Dash State Trigger](#dash-state-trigger)
 - [Music Param Trigger](#music-param-trigger)
 - [Sound Area Trigger](#sound-area-trigger)
@@ -1040,6 +1051,123 @@ Please note that these images will be recolored in-game and so they must prefera
 **Color**: The color of the lightning strikes.
 
 **Flash Color**: The color of the flash.
+
+## UFO
+*`CommunalHelper/UFO`*
+
+Flings the player and holdables when below, before moving to the next position.
+
+**Ray SizeX**: The width of the beam within which entities are flung.
+
+**Ray SizeY**: The height of the beam within which entities are flung.
+
+## [Strawberry Jam] Bullet Time Controller
+*`CommunalHelper/SJ/BulletTimeController`*
+
+- ### Bullet Time Controller [Strawberry Jam]
+Slows down time while the player has dashes.
+
+**Timerate**: The timerate that the game should run at while the player has dashes, as a multiplier of normal speed.
+
+**Flag**: If present, time will only be affected if this flag is set.
+
+**Min Dashes**: The number of dashes required for time to be slowed down.
+
+## [Strawberry Jam] Photosensitive Flag Controller
+*`CommunalHelper/SJ/PhotosensitiveFlagController`*
+
+- ### Photosensitive Flag Controller [Strawberry Jam]
+Sets a flag when photosensitive mode is enabled.
+
+**Flag**: The flag to set.
+
+## [Strawberry Jam] Grab Temple Gate
+*`CommunalHelper/SJ/GrabTempleGate`*
+
+- ### Grab Temple Gate (Open) [Strawberry Jam]
+- ### Grab Temple Gate (Closed) [Strawberry Jam]
+**Closed**: Whether the gate should initially be closed. This causes this gate to open when others close, and vice-versa.
+
+## [Strawberry Jam] Loop Block
+*`CommunalHelper/SJ/LoopBlock`*
+
+- ### Loop Block [Strawberry Jam]
+**Edge Thickness**: How thick this loop block's edges are, measured in tiles.
+
+**Color**: The hexadecimal color code for this block's tint.
+
+## [Strawberry Jam] Solar Elevator
+*`CommunalHelper/SJ/SolarElevator`*
+
+- ### Solar Elevator [Strawberry Jam]
+**Distance**: The height at which this elevator goes.
+
+**Time**: The time in seconds this elevator takes to move from one floor to the other.
+
+**Delay**: The time in seconds waited before movement.
+
+**Bg Depth**: The depth that the background of the elevator will be displayed at.
+
+**One Way**: Whether this elevator is only used once.
+
+**Start Position**: Determines which of the two floors is the default.
+- Closest: the default floor is the one closest to the player when the entity is created.
+- Bottom: the default floor is always the bottom one.
+- Top: the default floor is always the top one.
+
+**Move Sfx**: The sound played during movement. Preferably a looped sound for arbitrary duration.
+
+**Halt Sfx**: The sound played when the elevator stops.
+
+**Requires Holdable**: Whether this elevator can only be activated if it can carry a holdable object (for instance, a Theo crystal). If this option is activated, the bubble UI will display a message to indicate that this elevator requires a holdable.
+
+**Holdable HintDialog**: The dialog ID of the shown message, only useful if this elevator requires a holdable.
+
+**Reskin Directory**: The path to the directory that contains custom textures for this elevator, starting from "Graphics/Atlases/Gameplay/". Leave empty for default appearance.
+The directory must contain a "front.png", "back.png", and "rails.png". Missing textures will fall back to the default textures. If something isn't working, check the Celeste console or log.txt for missing texture warnings.
+
+## [Strawberry Jam] Exploding Strawberry
+*`CommunalHelper/SJ/ExplodingStrawberry`*
+
+- ### Exploding Strawberry [Strawberry Jam]
+Strawberry that explodes when a pufferfish explodes.
+
+## [Strawberry Jam] Expiring Dash Refill
+*`CommunalHelper/SJ/ExpiringDashRefill`*
+
+- ### Expiring Dash Refill [Strawberry Jam]
+**One Use**: Whether this refill can only be used once.
+
+**Dash ExpirationTime**: The amount of time given before the dash is revoked if not used.
+
+**Hair FlashThreshold**: The threshold ratio that determines when the warning flash begins (0 - 1).
+
+## [Strawberry Jam] Air Time Music Controller
+*`CommunalHelper/SJ/AirTimeMusicController`*
+
+- ### Airtime Music Controller [Strawberry Jam]
+**Activation Threshold**: The amount of airtime in seconds required before the music parameter is enabled.
+
+**Music Param**: The music parameter that will be adjusted by this controller. Its value will be set to 1.0 when the airtime threshold is reached, and is 0.0 by default or when disabled.
+
+## [Strawberry Jam] Wormhole Booster
+*`CommunalHelper/SJ/WormholeBooster`*
+
+- ### Wormhole Booster [Strawberry Jam]
+Booster that teleports you to the nearest of its kind, or kills you if none exist.
+
+**Death Color**: The color to use for the booster when it becomes deadly.
+
+**Instant Camera**: Whether the camera should transition instantly or not.
+
+## [Strawberry Jam] Show Hitbox Trigger
+*`CommunalHelper/SJ/ShowHitboxTrigger`*
+
+- ### Show Hitbox [Strawberry Jam]
+Shows the hitboxes of specified entities while inside.
+
+**Type Names**: A comma-separated list of class names of the entities to show hitboxes when player is inside the trigger.
+Example: Celeste.Player,Celeste.CrystalStaticSpinner,Refill
 
 ## Dash State Trigger
 *`CommunalHelper/DashStateTrigger`*
