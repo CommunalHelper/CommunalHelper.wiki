@@ -527,6 +527,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Quick Destroy**: Makes this Dream Falling Block shatter a little faster.
 
+**Chain Texture**: The texture for this Dream Falling Block's chain (if chained).
+
 ## Dream Switch Gate
 *`CommunalHelper/DreamSwitchGate`*
 
@@ -788,6 +790,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 
 **Chain Outline**: Whether the chain of this block should have a black outline.
 
+**Chain Texture**: The texture for this Chained Kevin's chain.
+
 ## Chained Falling Block
 *`CommunalHelper/ChainedFallingBlock`*
 
@@ -808,12 +812,16 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 
 **Indicator AtStart**: Makes the indicator (if enabled) visible before the block is triggered.
 
+**Chain Texture**: The texture for this Falling Block's chain.
+
 ## Chain
 *`CommunalHelper/Chain`*
 
 **Outline**: Whether this chain has an outline (black).
 
 **Extra Joints**: The additional 'chain nodes' this chain has. Used to make the chain longer without distancing the endpoints of the chain any further away from eachother.
+
+**Texture**: This chain's texture.
 
 ## Core Mode Music Controller
 *`CommunalHelper/CoreModeMusicController`*
