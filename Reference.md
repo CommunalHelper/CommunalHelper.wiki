@@ -67,6 +67,7 @@
 - [Shielded Refill](#shielded-refill)
 - [Lightning Controller](#lightning-controller)
 - [UFO](#ufo)
+- [Move Block Group](#move-block-group)
 - [[Strawberry Jam] Bullet Time Controller](#strawberry-jam-bullet-time-controller)
 - [[Strawberry Jam] Photosensitive Flag Controller](#strawberry-jam-photosensitive-flag-controller)
 - [[Strawberry Jam] Grab Temple Gate](#strawberry-jam-grab-temple-gate)
@@ -1068,6 +1069,18 @@ Flings the player and holdables when below, before moving to the next position.
 **Ray SizeX**: The width of the beam within which entities are flung.
 
 **Ray SizeY**: The height of the beam within which entities are flung.
+
+## Move Block Group
+*`CommunalHelper/MoveBlockGroup`*
+
+**Color**: The display color of this Move Block group.
+
+**Sync Activation**: Whether all Move Blocks from this group are bound to activate simultaneously.
+
+**Respawn Behavior**: Dictates how Move Blocks respawn within this group.
+* Immediate: the Move Blocks respawn immediately, like they normally do outside of a group.
+* Simultaneous: all Move Blocks from this group must have first broken in order for them to respawn.
+* Sequential: each Move Block will only respawn once all the ones that came before it in the group have respawned.
 
 ## [Strawberry Jam] Bullet Time Controller
 *`CommunalHelper/SJ/BulletTimeController`*
