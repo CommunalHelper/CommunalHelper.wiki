@@ -656,6 +656,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Custom BlockTexture**: The path to the custom texture for the Connected Block, starting from Graphics/Atlases/Gameplay/objects/. A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
 For adding arrow textures, name the texture for tiles "tileset.png", the arrow textures "arrowXX.png" (00 thru 08), and the breaking "X" sprite as "x.png".
 
+**Custom SoundEffect**: The path to the custom sound effect for the Connected Block.
+
 **Idle Color**: The color of the arrow when not moving.
 
 **Pressed Color**: The color of the arrow when moving.
