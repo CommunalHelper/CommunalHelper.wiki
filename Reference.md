@@ -10,6 +10,8 @@
 - [Segment Booster](#segment-booster)
 - [Curved Booster](#curved-booster)
 - [Held Booster](#held-booster)
+- [Spiral Booster](#spiral-booster)
+- [Spiral Dream Booster](#spiral-dream-booster)
 - [Summit Gem](#summit-gem)
 - [Attached Wall Booster](#attached-wall-booster)
 - [Station Block](#station-block)
@@ -68,6 +70,16 @@
 - [Lightning Controller](#lightning-controller)
 - [UFO](#ufo)
 - [Move Block Group](#move-block-group)
+- [Aero Block Flying](#aero-block-flying)
+- [Aero Block Charged](#aero-block-charged)
+- [Aero Block Slingshot](#aero-block-slingshot)
+- [Shapeshifter](#shapeshifter)
+- [Shapeshifter Path](#shapeshifter-path)
+- [Elytra Dash Block](#elytra-dash-block)
+- [Elytra Boost Ring](#elytra-boost-ring)
+- [Elytra Refill Ring](#elytra-refill-ring)
+- [Elytra Stop Ring](#elytra-stop-ring)
+- [Elytra Note Ring](#elytra-note-ring)
 - [[Strawberry Jam] Bullet Time Controller](#strawberry-jam-bullet-time-controller)
 - [[Strawberry Jam] Photosensitive Flag Controller](#strawberry-jam-photosensitive-flag-controller)
 - [[Strawberry Jam] Grab Temple Gate](#strawberry-jam-grab-temple-gate)
@@ -87,7 +99,11 @@
 - [Cloudscape Color Transition](#cloudscape-color-transition)
 - [Cloudscape Lightning Configuration](#cloudscape-lightning-configuration)
 - [Stop Lightning Controller Trigger](#stop-lightning-controller-trigger)
+- [Configure Elytra Trigger](#configure-elytra-trigger)
+- [Follow Shapeshifter Path Trigger](#follow-shapeshifter-path-trigger)
+- [Solar Elevator Level Trigger](#solar-elevator-level-trigger)
 - [Cloudscape](#cloudscape)
+- [BetaCube](#betacube)
 
 </details>
 
@@ -195,6 +211,56 @@
 Set this option to a negative value to ignore this behavior.
 
 **Blink Sfx**: Whether the booster should play a beep sound every time it blinks when ticking down.
+
+## Spiral Booster
+*`CommunalHelper/SpiralBooster`*
+
+- ### Spiral Booster (Clockwise)
+- ### Spiral Booster (Counterclockwise)
+- ### Spiral Booster (Direct, Clockwise)
+- ### Spiral Booster (Direct, Counterclockwise)
+**Angle**: The angle (in degrees) of the arc along which this booster travels.
+This value can go above 360° to create a path that continues past a full turn, but that doesn't keep going indefinitely.
+
+The default value is set to 180°, or half a full turn.
+
+**Clockwise**: Spiral clockwise around the starting position of this Spiral Booster.
+
+**Spiral Speed**: The speed at which the player spirals around this booster's starting position.
+The default value is the vanilla red booster speed, which is equal to 240.0.
+
+**Begin Time**: The time (in seconds) it takes for the bubble to move from it's starting position to the beginning position of the arc or circle.
+The default value was arbitrarily chosen to be 0.75s.
+
+**Delay**: The time (in secondes) that is spent waiting between the straight line movement and the arc movement.
+The default value was arbitrarily chosen to be 0.2s.
+
+**Path Color**: The hexadecimal color code for the color of this booster's path.
+
+## Spiral Dream Booster
+*`CommunalHelper/SpiralDreamBooster`*
+
+- ### Spiral Dream Booster (Clockwise)
+- ### Spiral Dream Booster (Counterclockwise)
+- ### Spiral Dream Booster (Direct, Clockwise)
+- ### Spiral Dream Booster (Direct, Counterclockwise)
+**Angle**: The angle (in degrees) of the arc along which this booster travels.
+This value can go above 360° to create a path that continues past a full turn, but that doesn't keep going indefinitely.
+
+The default value is set to 180°, or half a full turn.
+
+**Clockwise**: Spiral clockwise around the starting position of this Spiral Dream Booster.
+
+**Spiral Speed**: The speed at which the player spirals around this booster's starting position.
+The default value is the vanilla red booster speed, which is equal to 240.0.
+
+**Begin Time**: The time (in seconds) it takes for the bubble to move from it's starting position to the beginning position of the arc or circle.
+The default value was arbitrarily chosen to be 0.75s.
+
+**Delay**: The time (in secondes) that is spent waiting between the straight line movement and the arc movement.
+The default value was arbitrarily chosen to be 0.2s.
+
+**Path Color**: The hexadecimal color code for the color of this booster's path.
 
 ## Summit Gem
 *`CommunalHelper/CustomSummitGem`*
@@ -416,7 +482,7 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **WaitForPlayer**: Setting this to true will make the spike only come up after the player leaves the spike area. Useful for when you need to return to a space in a time limit.
 
-**Grouped**: Setting this to "Grouped" will trigger all spikes in the line if any spike in the line is triggered. "Grouped" requires Max's Helping Hand to work, and will throw an error in its absence.
+**Grouped**: Setting this to "Grouped" will trigger all spikes in the line if any spike in the line is triggered. "Grouped" requires Maddie's Helping Hand to work, and will throw an error in its absence.
 
 **Rainbow**: Makes these spikes rainbow.
 
@@ -744,6 +810,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **Orientation**: The way this Dash Collision Panel faces.
 
 **Dash CollideResult**: The type of collision result returned when the player dashes into the solid on which this panel is placed.
+
+**Override AllowStaticMovers**: Enable a hack that allows this entity to attach to SolidTiles, among other things.
 
 ## Dream Tunnel Entry
 *`CommunalHelper/DreamTunnelEntry`*
@@ -1084,6 +1152,184 @@ Flings the player and holdables when below, before moving to the next position.
 * Simultaneous: all Move Blocks from this group must have first broken in order for them to respawn.
 * Sequential: each Move Block will only respawn once all the ones that came before it in the group have respawned.
 
+## Aero Block Flying
+*`CommunalHelper/AeroBlockFlying`*
+
+- ### Flying Aero Block
+- ### Flying Aero Block (Initially Inactive)
+**Inactive**: Whether this block should spawn as inactive - that means it's not flying. It will activate once the player touch it.
+IMPORTANT: if this option is enabled, the first node of this block will define its initial position.
+
+**Travel Speed**: The speed (in px/sec) at which this block's target moves. Note that this does not directly affect the exact speed of the block, but its target point, which the block constantly smoothly approaches.
+This field is only useful is this entity has at least one node.
+
+**Travel Mode**: The type of movement this block will execute.
+  * Loop: the block goes to each of its nodes sequentially, and loops around once the last one is reached.
+  * Back and Forth: the block goes through each of its nodes sequencially, and then in reverse, and so on forever.
+  * With Player: The block does not move until the player rides it. When the player is riding the block, the block moves towards the end of its sequence of nodes, and stops at the end. If the player leaves off the block, it starts going backwards to its starting position.
+  * With Player Once: Same as "With Player", except the block turns off at the end of its sequence, and becomes unsable (stops flying).
+
+**Start Color**: The starting color of this block's progress bar. Only useful when this block has mode WithPlayer or WithPlayerOnce enabled.
+
+**End Color**: The ending color of this block's progress bar. Only useful when this block has mode WithPlayer or WithPlayerOnce enabled.
+
+## Aero Block Charged
+*`CommunalHelper/AeroBlockCharged`*
+
+- ### Charged Aero Block
+**Button Sequence**: Text that describes how the buttons of this block are shown and hidden as the block moves to each node. It is parsed by the entity, so this field must follow a specified format:
+
+For each node, you can have the LEFT, RIGHT, and TOP buttons enabled or not.
+To combine multiple buttons, use the + operator. For instance: LEFT+RIGHT represents both the left and right button enabled, while the top one is off.
+
+There are other keywords that represent multiple buttons at once: HORIZONTAL, VERTICAL, ALL, NONE:
+  * HORIZONTAL = LEFT + RIGHT
+  * VERTICAL = TOP
+  * ALL = TOP + LEFT + RIGHT
+  * NONE: (no buttons)
+
+If you have multiple nodes, you must use the -&gt; operator (a hyphen followed by a right-chevron, aka. "greater than") to indicate that whatever follows is for the next node.
+For instance: LEFT+RIGHT -&gt; TOP will start the block with the left and right buttons on, and when the blocks moves at the next node, only the top button will be on.
+You don't necessarily have to write as many -&gt; transitions as nodes this entity has, because the button sequence will just loop back if it reaches its end before the block ends its node sequence.
+You must not have more transitions than nodes. In such a case, the extra button combinations are discarded.
+
+Every word can be lowercase (they are case-insensitive).
+Other words that are not LEFT, RIGHT, TOP, HORIZONTAL, VERTICAL, ALL, NONE, will be dismissed and a warning will be printed in the log.
+Leading & trailing whitespaces are discarded, so feel free to format the string the way you prefer.
+
+Here are more examples of valid sequences:
+  * LEFT
+  * HORIZONTAL -&gt; TOP + LEFT
+  * right-&gt;left-&gt;tOP-&gt;All
+  * ALL -&gt; none + LEFT+right -&gt; rIgHt
+
+Check the log if something goes wrong, you'll find the error messages there.
+
+**Hover**: Whether this block has a hovering "floating" movement to it. If disable, the block stays in place until it needs to move.
+
+**Loop**: Whether this block's sequence has no ending. When the last node is reached, it loops back around to the initial position.
+
+**Active Color**: This block's button and screen particles color when it is active (flying).
+
+**Inactive Color**: This block's button colors when it is inactive.
+
+## Aero Block Slingshot
+*`CommunalHelper/AeroBlockSlingshot`*
+
+- ### Slingshot Aero Block
+**Launch Time**: The time in seconds that it takes the block to return after being released. Defaults to 0.5.
+
+**Cooldown Time**: The time in seconds before the player can push the block again after being reset. Defaults to 0.5.
+
+**Set Time**: The time in seconds that the player must stop pushing to prepare the block to launch. Defaults to 0.2.
+
+**Delay Time**: The time in seconds after the block is set that the launch will occur. Defaults to 0.2.
+
+**Push Speed**: The speed in pixels-per-second that the player can push the block. Defaults to 35.
+
+**Push Actions**: The actions that the player may perform on the block. Options are None, Push, Pull, or Both. Defaults to Push.
+
+**Allow Adjustments**: If false, the player cannot move the block once it has been "set" and the timer has started. If true, the player can adjust the block's position while the timer counts down, and it will reset the timer. Defaults to true.
+
+**Start Color**: The color to tint the progress bar when the player pushes the block from the idle state. This will be lerped to endColor as the player continues to push.
+
+**End Color**: The color to tint the progress bar when the player pushes the block to the end of the track.
+
+## Shapeshifter
+*`CommunalHelper/Shapeshifter`*
+
+**Voxel Width**: The width in tiles of the 3D voxel.
+
+**Voxel Height**: The height in tiles of the 3D voxel.
+
+**Voxel Depth**: The depth in tiles of the 3D voxel.
+
+**Model**: A string representation of a 3D-array of characters corresponding to tile IDs. The size of this array is width * height * depth.
+If this field isn't complete (i.e. its length isn't width * height * depth), the missing character will be implied as '0', or you can set the default value in the `defaultTile` field (useful for filling the whole 3D-grid if you want to make a trivial 3D block).
+
+You don't have to fill this out manually by yourself. Use Communal Helper's voxel editor by using the ch_make_voxel or ch_fill_voxel command:
+  * ch_make_voxel &lt;width&gt; &lt;height&gt; &lt;depth&gt; [model]
+  * ch_fill_voxel &lt;width&gt; &lt;height&gt; &lt;depth&gt; [model]
+
+Read more on the Communal Helper wiki, and watch the tutorial video for an explanation of how you can use this entity.
+
+**Start Sound**: The sound that plays when this block starts moving along a path.
+
+**Finish Sound**: The sound that plays when this block stops moving.
+
+**Start Shake**: The strength of the shake when this block starts moving. Also plays short medium rumble on controllers.
+Leave at 0.0 for no shake nor rumble.
+
+**Finish Shake**: The strength of the shake when this block stops moving. Also plays short medium rumble on controllers.
+Leave at 0.0 for no shake nor rumble.
+
+**Rainbow Mix**: A percentage (0.0 to 1.0) describing how rainbow the block should appear when moving. This helps to recognize shapeshifters that are currently moving (and if rotating, then uncollidable).
+Leave at 0.0 for no rainbowness. The more this value is close to 1.0, the more rainbow the block will appear, until you cannot see its texture, but only its shape (rainbowed out).
+
+**Default Tile**: The default tile for this model.
+
+## Shapeshifter Path
+*`CommunalHelper/ShapeshifterPath`*
+
+**Duration**: How long it takes for shapeshifters to travel along this path.
+
+**Easer**: The easing mode that atler the feel & smoothness of the movement of blocks taking this path.
+
+**Rotate Yaw**: How much quarter turns about the YAW axis (the Y axis) the blocks taking this path will make.
+
+**Rotate Pitch**: How much quarter turns about the PITCH axis (the X axis) the blocks taking this path will make.
+
+**Rotate Roll**: How much quarter turns about the ROLL axis (the Z axis) the blocks taking this path will make.
+
+**Quake Time**: The duration (in seconds) of the initial shaking sequence that plays before this block starts moving. Leave at 0.0 for no initial shaking, i.e. instant movement.
+The initial shaking sequence makes the block slightly shaky for however amount of seconds you specify, and then starts moving.
+It also plays a continuous shaking sound.
+
+**Fakeout Time**: How much time (in seconds) should this block spend in the fakeout state.
+If this value is non-zero, the block will start moving but stop at the beginning of the movement. After the amount of seconds specified in this field, it will resume its movement along the path.
+
+**Fakeout Distance**: How far away (in pixels) the block should stop for the fakeout state (only useful if fakeoutTime is non-zero).
+Note that the fakeout movement still follows the path.
+
+## Elytra Dash Block
+*`CommunalHelper/ElytraDashBlock`*
+
+**Tiletype**: The tile type of this block.
+
+**Blendin**: Whether this block blends in with foreground tiles.
+
+**Permanent**: Whether this block should disappear permanently once broken.
+
+**Required Speed**: The required speed in px/sec by the player in the elytra state.
+
+## Elytra Boost Ring
+*`CommunalHelper/ElytraBoostRing`*
+
+- ### Elytra Boost Ring (Unidirectional)
+- ### Elytra Boost Ring (Bidirectional)
+**Speed**: The value in px/sec that is assigned to the player's speed.
+
+**Duration**: How long (in seconds) the player is locked in the elytra boost state. While in this state, the player maintains the angle at which it was boosted, and maintains its speed as well.
+Those cannot be changed until the specified time in this field has elapsed.
+
+**Refill**: Whether the player's elytra should be refilled when going through this ring.
+
+**Bidirectional**: Whether this ring can boost the player in both directions. If disabled, the player is always boosted in the direction that this ring points to.
+
+## Elytra Refill Ring
+*`CommunalHelper/ElytraRefillRing`*
+
+## Elytra Stop Ring
+*`CommunalHelper/ElytraStopRing`*
+
+**Refill**: Whether the player's elytra should be refilled when going through this ring.
+
+## Elytra Note Ring
+*`CommunalHelper/ElytraNoteRing`*
+
+**Semitone**: The note to play when this ring is crossed. You can input your own integer value if you want to go above or below the range available in the dropdown options.
+0 is C4, input negative integer to go below.
+
 ## [Strawberry Jam] Bullet Time Controller
 *`CommunalHelper/SJ/BulletTimeController`*
 
@@ -1118,6 +1364,8 @@ Sets a flag when photosensitive mode is enabled.
 **Edge Thickness**: How thick this loop block's edges are, measured in tiles.
 
 **Color**: The hexadecimal color code for this block's tint.
+
+**Texture**: The path to this loop block's texture in the Gameplay atlas. Leave at default value or empty for the default texture (original texture from Strawberry Jam).
 
 ## [Strawberry Jam] Solar Elevator
 *`CommunalHelper/SJ/SolarElevator`*
@@ -1283,4 +1531,42 @@ Example: Celeste.Player,Celeste.CrystalStaticSpinner,Refill
 *`CommunalHelper/StopLightningControllerTrigger`*
 
 - ### Stop Lightning Controller
+## Configure Elytra Trigger
+*`CommunalHelper/ConfigureElytraTrigger`*
+
+- ### Enable Elytra
+- ### Enable Elytra (Infinite)
+- ### Disable Elytra
+**Allow**: Whether the player can deploy its elytra after going through the trigger.
+The elytra is deployed with a keybind configured in mod settings.
+Default is W on keyboard, and Left Shoulder on controller.
+
+**Infinite**: If this trigger enables the elytra, this option will make it so that deploying the elytra does not consume a dash. Note that this can potentially be used to build infinite height (over long distances).
+
+## Follow Shapeshifter Path Trigger
+*`CommunalHelper/FollowShapeshifterPathTrigger`*
+
+- ### Follow Shapeshifter Path
+**Once**: Whether this trigger can only be used once. If enabled, this trigger becomes uncollidable as soon it is stepped into.
+
+**Shapeshifter ID**: A comma-separated list of integer entity IDs of the Shapeshifter entities to move. Invalid values are discared, and warnings will be printed in the log.
+You can also use this field to input in a single Shapeshifter entity ID.
+This field is required.
+
+**Path ID**: Optional field for specifying which path the Shapeshifter(s) will be borrowing. If this is left at -1, each Shapeshifter will look at the first path it finds in their bounds (rectangle).
+Important: note that the movement along a path for a Shapeshifter is relative. The blocks don't teleport to the beginning of the path, but rather, they apply the movement of the path they follow, starting at their initial position.
+Note also that shapeshifters that are told to move while they are already moving will simply ignore the request, and keep moving along the path they were already following.
+
+## Solar Elevator Level Trigger
+*`CommunalHelper/SolarElevatorLevelTrigger`*
+
+- ### Set Solar Elevator Level
+**Elevator ID**: The entity ID of the elevator to modify in this room. (integer)
+
+**Position**: Determines which of the two floors the elevator is sent to.
+- Closest: the one closest to the player when entering the trigger.
+- Bottom: always the bottom floor.
+- Top: always the top floor.
+
 ## Cloudscape
+## BetaCube
