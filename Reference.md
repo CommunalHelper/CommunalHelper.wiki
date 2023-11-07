@@ -51,7 +51,8 @@
 - [Chain](#chain)
 - [Core Mode Music Controller](#core-mode-music-controller)
 - [Heart Gem Shards](#heart-gem-shards)
-- [Heart Gem Shards, Aventure Helper](#heart-gem-shards-aventure-helper)
+- [Heart Gem Shards, Adventure Helper](#heart-gem-shards-adventure-helper)
+- [Hint Controller](#hint-controller)
 - [Input Flag Controller](#input-flag-controller)
 - [Melvin](#melvin)
 - [Move Block Redirect](#move-block-redirect)
@@ -80,7 +81,13 @@
 - [Elytra Refill Ring](#elytra-refill-ring)
 - [Elytra Stop Ring](#elytra-stop-ring)
 - [Elytra Note Ring](#elytra-note-ring)
+- [Badeline Boost (Keep Holdables)](#badeline-boost-keep-holdables)
+- [Glow Controller](#glow-controller)
+- [Poison Gas](#poison-gas)
 - [[Strawberry Jam] Bullet Time Controller](#strawberry-jam-bullet-time-controller)
+- [[Strawberry Jam] Dash Zip Mover](#strawberry-jam-dash-zip-mover)
+- [[Strawberry Jam] Flag Breaker Box ](#strawberry-jam-flag-breaker-box-)
+- [[Strawberry Jam] Momentum Block](#strawberry-jam-momentum-block)
 - [[Strawberry Jam] Photosensitive Flag Controller](#strawberry-jam-photosensitive-flag-controller)
 - [[Strawberry Jam] Grab Temple Gate](#strawberry-jam-grab-temple-gate)
 - [[Strawberry Jam] Loop Block](#strawberry-jam-loop-block)
@@ -89,7 +96,10 @@
 - [[Strawberry Jam] Expiring Dash Refill](#strawberry-jam-expiring-dash-refill)
 - [[Strawberry Jam] Air Time Music Controller](#strawberry-jam-air-time-music-controller)
 - [[Strawberry Jam] Wormhole Booster](#strawberry-jam-wormhole-booster)
+- [---------------------- TRIGGERS --------------------------](#-----------------------triggers---------------------------)
 - [[Strawberry Jam] Show Hitbox Trigger](#strawberry-jam-show-hitbox-trigger)
+- [[Strawberry Jam] Oshiro Attack Time Trigger](#strawberry-jam-oshiro-attack-time-trigger)
+- [Player Visual Modifier Trigger](#player-visual-modifier-trigger)
 - [Dash State Trigger](#dash-state-trigger)
 - [Music Param Trigger](#music-param-trigger)
 - [Sound Area Trigger](#sound-area-trigger)
@@ -914,7 +924,7 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 - ### Crystal Heart (Shards)
 **Remove CameraTriggers**: Whether the heart should remove camera triggers onces its triggered.
 
-## Heart Gem Shards, Aventure Helper
+## Heart Gem Shards, Adventure Helper
 *`CommunalHelper/AdventureHelper/CustomCrystalHeart`*
 
 - ### Crystal Heart (Shards) [Adventure Helper]
@@ -926,6 +936,19 @@ The sprites of the default 4 hearts are treated differently and they will take t
 * 'heartgem1' : B-side, Red
 * 'heartgem2' : C-side, Gold
 * 'heartgem3' : Farewell, White
+
+## Hint Controller
+*`CommunalHelper/HintController`*
+
+**Dialog Ids**: A comma separated list of keys into Dialog/&lt;language&gt;.txt for each hint entry.
+
+**Single Uses**: A comma separated list of numbers, where 0 means the corresponding hint entry can be used multiple times, and anything else means it can only be used once.
+Defaults to empty string, which means all entries can be used multiple times.
+
+**Selector Counter**: The name of the session counter that selects the current dialog.
+Defaults to empty string, which means that there is no counter and only the first hint will be available.
+
+**Select NextHint**: If true, the selector defined in selectorCounter will be automatically incremented when a hint is shown. Defaults to false.
 
 ## Input Flag Controller
 *`CommunalHelper/InputFlagController`*
@@ -1330,6 +1353,61 @@ Those cannot be changed until the specified time in this field has elapsed.
 **Semitone**: The note to play when this ring is crossed. You can input your own integer value if you want to go above or below the range available in the dropdown options.
 0 is C4, input negative integer to go below.
 
+## Badeline Boost (Keep Holdables)
+*`CommunalHelper/BadelineBoostKeepHoldables`*
+
+**Lock Camera**: Upon activation, the camera cannot pan away from the entity.
+
+**Can Skip**: Badeline will skip to the next position if the player is too far to the right of the current one  (100 pixels).
+
+**Final Ch9Boost**: Whether this boost should be able to end the level, transporting the player to room "end-granny". If the player has a golden berry, and this isn't a golden boost, they are transported to the golden room "end-golden" instead.
+Requires a Blackhole in the background, does not work if it is in the foreground.
+
+**Final Ch9GoldenBoost**: Used to indicate that we are in the golden room and boosting out. Prevents the check in finalCh9Boost, and always ends the level if finalCh9Boost is also set.
+
+**Final Ch9Dialog**: If finalCh9Boost is also set and doesn't go to golden room, this will trigger the Farewell ending dialog.
+
+## Glow Controller
+*`CommunalHelper/GlowController`*
+
+**Light Whitelist**: A comma-separated list of fully qualified entity class names to apply VertexLights to.  Defaults to empty string.
+
+**Light Blacklist**: A comma-separated list of fully qualified entity class names to remove VertexLights from.  Defaults to empty string.
+
+**Light Color**: The colour to use for the lights, as a hex representation.  Defaults to white (FFFFFF).
+
+**Light Alpha**: The opacity of the light, ranging from 0 (invisible) to 1 (opaque).  Defaults to 1.
+
+**Light StartFade**: The distance from the entity's position at which the light should begin to fade in.  Defaults to 24.
+
+**Light EndFade**: The distance from the entity's position at which the light should begin to fade out.  Defaults to 48.
+
+**Light OffsetX**: The X offset from the entity's position at which to place the VertexLight.  Defaults to 0.
+
+**Light OffsetY**: The Y offset from the entity's position at which to place the VertexLight.  Defaults to 0.
+
+**Bloom Whitelist**: A comma-separated list of fully qualified entity class names to apply BloomPoints to.  Defaults to empty string.
+
+**Bloom Blacklist**: A comma-separated list of fully qualified entity class names to remove BloomPoints and CustomBlooms from.  Defaults to empty string.
+
+**Bloom Alpha**: The opacity of the bloom, ranging from 0 (invisible) to 1 (opaque).  Defaults to 1.
+
+**Bloom Radius**: The radius of the bloom in pixels.  Defaults to 8.
+
+**Bloom OffsetX**: The X offset from the entity's position at which to place the BloomPoint.  Defaults to 0.
+
+**Bloom OffsetY**: The Y offset from the entity's position at which to place the BloomPoint.  Defaults to 0.
+
+## Poison Gas
+*`CommunalHelper/PoisonGas`*
+
+**Main**: Ported from xolimono's Midway Contest map. Creates a region of poison gas where if they stay inside poison for more than 3 seconds, the player dies.
+
+**Radius**: The radius of the poison gas region, in pixels. Defaults to 48.
+
+**Sprite Path**: The game will pick a random image from Graphics/Atlases/Gameplay/&lt;spritePath&gt;##.png to display the poison gas region.
+Images should be 24x24px.
+
 ## [Strawberry Jam] Bullet Time Controller
 *`CommunalHelper/SJ/BulletTimeController`*
 
@@ -1341,6 +1419,43 @@ Slows down time while the player has dashes.
 **Flag**: If present, time will only be affected if this flag is set.
 
 **Min Dashes**: The number of dashes required for time to be slowed down.
+
+## [Strawberry Jam] Dash Zip Mover
+*`CommunalHelper/SJ/DashZipMover`*
+
+- ### Dash Zip Mover [Strawberry Jam]
+A zip mover that moves when the player dashes into it.
+
+## [Strawberry Jam] Flag Breaker Box 
+*`CommunalHelper/SJ/FlagBreakerBox`*
+
+- ### Flag Breaker Box [Strawberry Jam]
+A Lightning Breaker Box that sets a flag when broken instead of turning off lightning in that room.
+
+**Flag**: The flag to be set or unset
+
+**Flip X**: Whether the sprite should be vertically mirrored.
+
+**Music**: Change the currently playing music to this when box is broken.
+Leave empty to not change song.
+
+**Music_progress**: The new music progress once box is broken.
+-1 keeps the same progress.
+
+## [Strawberry Jam] Momentum Block
+*`CommunalHelper/SJ/MomentumBlock`*
+
+- ### Boost Block [Strawberry Jam]
+**Speed**: The speed magnitude to impart on the player.
+
+**Speed Flagged**: The speed magnitude to impart on the player when the given flag is set.
+
+**Direction**: The angle of the momentum imparted on the player.
+
+**Direction Flagged**: The angle of the momentum imparted on the player when the given flag is set.
+
+**Flag**: When this flag is set, the speedFlagged and directionFlagged attributes will be used instead of speed/direction.
+Leave blank for speed/direction to always be used.
 
 ## [Strawberry Jam] Photosensitive Flag Controller
 *`CommunalHelper/SJ/PhotosensitiveFlagController`*
@@ -1431,6 +1546,7 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 
 **Instant Camera**: Whether the camera should transition instantly or not.
 
+## ---------------------- TRIGGERS --------------------------
 ## [Strawberry Jam] Show Hitbox Trigger
 *`CommunalHelper/SJ/ShowHitboxTrigger`*
 
@@ -1439,6 +1555,23 @@ Shows the hitboxes of specified entities while inside.
 
 **Type Names**: A comma-separated list of class names of the entities to show hitboxes when player is inside the trigger.
 Example: Celeste.Player,Celeste.CrystalStaticSpinner,Refill
+
+## [Strawberry Jam] Oshiro Attack Time Trigger
+*`CommunalHelper/SJ/OshiroAttackTimeTrigger`*
+
+- ### Oshiro Faster Attack [Strawberry Jam]
+Toggles Oshiro attacking in his B-side pattern (every 1.916 seconds) in A-side maps.
+
+## Player Visual Modifier Trigger
+*`CommunalHelper/PlayerVisualModTrigger`*
+
+Creates a visual extension to the player regardless of skinmods.
+Expands on the Skateboard Trigger from Strawberry Jam.
+
+**Revert OnLeave**: If true, removes the visual modifier from the player to whatever it was before entering the trigger.
+
+**Modifier**: Selects a file relative to `$ModContent/Graphics/CommunalHelper/PlayerVisualModifiers/`
+to modify the player with. Check the CommunalHelper github wiki for notes on how to create your own modifier.
 
 ## Dash State Trigger
 *`CommunalHelper/DashStateTrigger`*
