@@ -388,6 +388,9 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Custom Color**: Optional hexadecimal color code, visual-only change.
 
+**Old ConnectionBehavior**: Revert back to the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+Has strange interactions if blocks with this property touch blocks without.
+
 ## Cassette Falling Block
 *`CommunalHelper/CassetteFallingBlock`*
 
@@ -400,6 +403,9 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Tempo**: The tempo of the cassette music in the room.
 
 **Custom Color**: Optional hexadecimal color code, visual-only change.
+
+**Old ConnectionBehavior**: Revert back to the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+Has strange interactions if blocks with this property touch blocks without.
 
 ## Cassette Zip Mover
 *`CommunalHelper/CassetteZipMover`*
@@ -422,6 +428,9 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Custom Color**: Optional hexadecimal color code, visual-only change.
 
+**Old ConnectionBehavior**: Revert back to the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+Has strange interactions if blocks with this property touch blocks without.
+
 ## Cassette Move Block
 *`CommunalHelper/CassetteMoveBlock`*
 
@@ -439,6 +448,9 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Custom Color**: Optional hexadecimal color code, visual-only change.
 
+**Old ConnectionBehavior**: Revert back to the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+Has strange interactions if blocks with this property touch blocks without.
+
 ## Cassette Swap Block
 *`CommunalHelper/CassetteSwapBlock`*
 
@@ -453,6 +465,9 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Tempo**: The tempo of the cassette music in the room.
 
 **Custom Color**: Optional hexadecimal color code, visual-only change.
+
+**Old ConnectionBehavior**: Revert back to the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+Has strange interactions if blocks with this property touch blocks without.
 
 ## Cassette Jump Fix Controller
 *`CommunalHelper/CassetteJumpFixController`*
