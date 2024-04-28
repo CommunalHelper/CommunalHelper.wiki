@@ -309,6 +309,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Speed Factor**: The factor by which the speed of the Station Block is multiplied. This value can only be between 0.1 and 2.
 
+**Volume**: The volume of the banging sound from the block smash. The value can be between 0 and 1, where 0 is silent and 1 is normal. Useful for rooms with looping blocks that are too noisy.
+
 **Theme**: Aspect theme of the Station Block.
 
 **Behavior**: Behavior of the Station Block. Pulling will make it move towards you, and Pushing does the opposite. This changes slightly the appearance of the block, depending on the behavior.
@@ -335,6 +337,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 - ### Station Block Track (Vertical, Switched On)
 - ### Station Block Track (Vertical, Switched Off)
 **Multi BlockTrack**: Whether this set of tracks can support more than one Station Block.
+
+**Dynamic Routing**: This option will cause tracks with force forward/backward move mode to recalculate their route after any on/off toggle. Enables more complex automated junctions.
 
 **Horizontal**: Whether the track should be handled as a horizontal one.
 
@@ -363,11 +367,13 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 *`CommunalHelper/TrackSwitchBox`*
 
 - ### Track Switch Box (Session Switch)
-**Global Switch**: Whether the level should keep the state of the ON/OFF tracks, even after reloading or dying. If unticked, the state will be reset at every reload.
+**Global Switch**: Whether the level should keep the ON/OFF or direction state of the tracks, even after reloading or dying. If unticked, the state will be reset at every reload.
 
 **Floaty**: Whether the box should float up and down; this also causes the box to sink down if the player stands on it. If unticked, the box will stay in its place.
 
 **Bouncy**: Whether the box should bounce away from the player when dashed into.
+
+**Reverse**: Whether the box should reverse one-way/force directions instead of toggling on/off
 
 ## Custom Cassette Block
 *`CommunalHelper/CustomCassetteBlock`*
@@ -496,6 +502,10 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Rainbow**: Makes these spikes rainbow.
 
+**Reusable**: Setting this to true will make the spike reusable and can be triggered multi-times.
+
+**ReusableTimer**: The time the spike will cost to be reusable when "Reusable" is set to true.
+
 ## Connected Solid Extension
 *`CommunalHelper/SolidExtension`*
 
@@ -526,6 +536,11 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Ticking**: Causes this block to tick 5 times at every node before going back to its starting point, unless the player triggers it again. If `permanent` is true and the player doesn't trigger the Zip Mover in time, it'll lock in place.
 
 **Quick Destroy**: Makes this Dream Zip Mover shatter a little faster.
+
+**Rope Color**: Overrides the default rope color. Also used for linking together zippers, if the `Linked` option is enabled.
+
+**Linked**: Whether the zipper is linked to other zippers with the same rope color.
+When a linked zipper gets activated, all other zippers linked to that rope color will be activated as well.
 
 ## Connected Dream Block
 *`CommunalHelper/ConnectedDreamBlock`*
@@ -1058,6 +1073,10 @@ Please note that these images will be recolored in-game and so they must prefera
 - "Both" will enable the two above.
 
 **Speed**: The maximum speed this block can go at.
+
+**Eased VerticalMovement**: If checked, diagonal inputs will more easily move the Railed Move Block vertically. This is used to make some moves easier on analog.
+
+**Attached Above**: If checked, attached entities will be rendered above the steering buttons. (Springs, spikes, etc.)
 
 ## Reset State Crystal
 *`CommunalHelper/ResetStateCrystal`*
@@ -1605,9 +1624,9 @@ to modify the player with. Check the CommunalHelper github wiki for notes on how
 
 **Flash**: Whether the screen should flash and shake when triggered.
 
-**Global Switch**: Whether the level should keep the state of the ON/OFF tracks, even after reloading or dying. If unticked, the state will be reset at every reload.
+**Global Switch**: Whether the level should keep the ON/OFF or direction state of the tracks, even after reloading or dying. If unticked, the state will be reset at every reload.
 
-**Mode**: Specific switch mode -&gt; (ON & OFF: switch to their corresponding state - ALTERNATE: will switch between ON and OFF.)
+**Mode**: Specific switch mode -&gt; (ON & OFF: switch to their corresponding state - ALTERNATE: will switch between ON and OFF - REVERSE: will reverse directions on one-way/force move tracks.)
 
 ## Cassette Music Fade Trigger
 *`CommunalHelper/CassetteMusicFadeTrigger`*
