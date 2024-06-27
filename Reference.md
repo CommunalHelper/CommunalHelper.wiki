@@ -1265,6 +1265,9 @@ Check the log if something goes wrong, you'll find the error messages there.
 
 **Inactive Color**: This block's button colors when it is inactive.
 
+**SpirialisBug**: This toggles a legacy behavior where dependent on load order, Spirialis Helper will disable the Lift Boost Cap of an Aero Block.
+Turning this on effectively makes your momentum much stronger than normal from aeroblocks in most, but not all, cases.
+
 ## Aero Block Slingshot
 *`CommunalHelper/AeroBlockSlingshot`*
 
