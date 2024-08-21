@@ -96,9 +96,12 @@
 - [[Strawberry Jam] Expiring Dash Refill](#strawberry-jam-expiring-dash-refill)
 - [[Strawberry Jam] Air Time Music Controller](#strawberry-jam-air-time-music-controller)
 - [[Strawberry Jam] Wormhole Booster](#strawberry-jam-wormhole-booster)
+- [[Strawberry Jam] Laser Emitter](#strawberry-jam-laser-emitter)
+- [[Strawberry Jam] Paintbrush](#strawberry-jam-paintbrush)
 - [---------------------- TRIGGERS --------------------------](#-----------------------triggers---------------------------)
 - [[Strawberry Jam] Show Hitbox Trigger](#strawberry-jam-show-hitbox-trigger)
 - [[Strawberry Jam] Oshiro Attack Time Trigger](#strawberry-jam-oshiro-attack-time-trigger)
+- [Affect Sprite Trigger](#affect-sprite-trigger)
 - [Player Visual Modifier Trigger](#player-visual-modifier-trigger)
 - [Dash State Trigger](#dash-state-trigger)
 - [Music Param Trigger](#music-param-trigger)
@@ -199,6 +202,8 @@
 * 'Points' draws single pixels.
 
 **Proximity Path**: Whether the path's opacity is influenced by its distance to the player. If disabled, the path is always clearly visible.
+
+**Collide AsDash**: Whether or not the Curved Booster should break Dash Blocks, hit Kevins, etc.
 
 ## Held Booster
 *`CommunalHelper/HeldBooster`*
@@ -1578,6 +1583,24 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 
 **Instant Camera**: Whether the camera should transition instantly or not.
 
+## [Strawberry Jam] Laser Emitter
+*`CommunalHelper/SJ/LaserEmitter`*
+
+- ### Laser Emitter (Up) [Strawberry Jam]
+- ### Laser Emitter (Down) [Strawberry Jam]
+- ### Laser Emitter (Left) [Strawberry Jam]
+- ### Laser Emitter (Right) [Strawberry Jam]
+## [Strawberry Jam] Paintbrush
+*`CommunalHelper/SJ/Paintbrush`*
+
+- ### Paintbrush (Up, Blue) [Strawberry Jam]
+- ### Paintbrush (Up, Pink) [Strawberry Jam]
+- ### Paintbrush (Down, Blue) [Strawberry Jam]
+- ### Paintbrush (Down, Pink) [Strawberry Jam]
+- ### Paintbrush (Left, Blue) [Strawberry Jam]
+- ### Paintbrush (Left, Pink) [Strawberry Jam]
+- ### Paintbrush (Right, Blue) [Strawberry Jam]
+- ### Paintbrush (Right, Pink) [Strawberry Jam]
 ## ---------------------- TRIGGERS --------------------------
 ## [Strawberry Jam] Show Hitbox Trigger
 *`CommunalHelper/SJ/ShowHitboxTrigger`*
@@ -1593,6 +1616,22 @@ Example: Celeste.Player,Celeste.CrystalStaticSpinner,Refill
 
 - ### Oshiro Faster Attack [Strawberry Jam]
 Toggles Oshiro attacking in his B-side pattern (every 1.916 seconds) in A-side maps.
+
+## Affect Sprite Trigger
+*`CommunalHelper/AffectSpriteTrigger`*
+
+- ### Affect Sprite Variable Trigger
+Allows you to change the properties of an entity's sprite on a trigger
+(Either, the player or the first entity that collides with the node).
+
+**Parameter**: Choose what variable to edit of the appropriate sprite.
+Rate: The rate at which the animation plays. Value must be a number.
+Rotation: the rotation (around the Justify point) the sprite will render at, in degrees. Value must be a number between 0 and 360.
+UseRawDeltaTime: This will make the sprite update the same regardless of "slowdown effects." Value must be `true` or `false`.
+Justify: The relative position where the "Position" of the image is placed, as well as where rotation will start from. Value must be in the form `x,y` where x & y are numbers.
+Position: the relative Position from the entity the "Justify" point is at. Value must be in the form `x,y` where x and y are numbers.
+Scale: the size of the image. Does not effect hitboxes. Value must be in the form of `x,y` where both x & y are numbers.
+Color: the tint of the image. Value must be a hex color.
 
 ## Player Visual Modifier Trigger
 *`CommunalHelper/PlayerVisualModTrigger`*
