@@ -124,7 +124,10 @@
 ## Dream Refill
 *`CommunalHelper/DreamRefill`*
 
+- ### Dream Refill (Two Dashes)
 **One Use**: Whether the Dream Refill should be only used once.
+
+**Two Dash**: Whether the Dream Refill should give two Dream Dashes.
 
 **Respawn Time**: The time taken by the Dream Refill to respawn.
 
@@ -452,6 +455,12 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Old ConnectionBehavior**: Force the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
 
+**Crash Time**: The time it takes for this Cassette Move Block to break when hitting a solid in seconds.
+
+**Regen Time**: The time it takes for this Cassette Move Block to respawn after breaking in seconds.
+
+**Shake OnCollision**: Whether this Cassette Move Block should start shaking if it collides with a solid for longer than the default break time.
+
 ## Cassette Swap Block
 *`CommunalHelper/CassetteSwapBlock`*
 
@@ -608,6 +617,12 @@ When a linked zipper gets activated, all other zippers linked to that rope color
 
 **Quick Destroy**: Makes this Dream Move Block shatter a little faster.
 
+**Crash Time**: The time it takes for this Dream Move Block to break when hitting a solid in seconds.
+
+**Regen Time**: The time it takes for this Dream Move Block to respawn after breaking in seconds.
+
+**Shake OnCollision**: Whether this Dream Move Block should start shaking if it collides with a solid for longer than the default break time.
+
 ## Dream Falling Block
 *`CommunalHelper/DreamFallingBlock`*
 
@@ -635,6 +650,8 @@ When a linked zipper gets activated, all other zippers linked to that rope color
 **Quick Destroy**: Makes this Dream Falling Block shatter a little faster.
 
 **Chain Texture**: The texture for this Dream Falling Block's chain (if chained).
+
+**Legacy LandingBehavior**: Whether the Dream Falling Block should not emit particles or make sound when landing, and immediately resume falling if the platform it lands on is removed.
 
 ## Dream Switch Gate
 *`CommunalHelper/DreamSwitchGate`*
@@ -772,6 +789,12 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 
 **Outline**: Gives this Move Block an outline.
 
+**Crash Time**: The time it takes for this Connected Move Block to break when hitting a solid in seconds.
+
+**Regen Time**: The time it takes for this Connected Move Block to respawn after breaking in seconds.
+
+**Shake OnCollision**: Whether this Connected Move Block should start shaking if it collides with a solid for longer than the default break time.
+
 ## Connected Temple Cracked Block
 *`CommunalHelper/ConnectedTempleCrackedBlock`*
 
@@ -827,6 +850,12 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **On BreakFlags**: Flags set when this block is broken.
 
 **Wait ForFlags**: Makes this block start off invisible and waiting for flags to become visible (and collidable).
+
+**Crash Time**: The time it takes for this Equation Move Block to break when hitting a solid in seconds.
+
+**Regen Time**: The time it takes for this Equation Move Block to respawn after breaking in seconds.
+
+**Shake OnCollision**: Whether this Equation Move Block should start shaking if it collides with a solid for longer than the default break time.
 
 ## Bouncy Panel
 *`CommunalHelper/BouncyPanel`*
@@ -1063,6 +1092,12 @@ Please note that these images will be recolored in-game and so they must prefera
 **Swap SpeedMultiplier**: The speed multiplier for swapping.
 
 **Theme**: Unsupported by this entity!
+
+**Crash Time**: The time it takes for this Move Swap Block to break when hitting a solid in seconds.
+
+**Regen Time**: The time it takes for this Move Swap Block to respawn after breaking in seconds.
+
+**Shake OnCollision**: Whether this Move Swap Block should start shaking if it collides with a solid for longer than the default break time.
 
 ## Player Bubble Region
 *`CommunalHelper/PlayerBubbleRegion`*
@@ -1462,6 +1497,19 @@ Slows down time while the player has dashes.
 
 - ### Dash Zip Mover [Strawberry Jam]
 A zip mover that moves when the player dashes into it.
+
+**Sprite Path**: The path to the folder containing the Zip Mover sprites.
+The folder must include: block.png, cog.png, innercog##.png, light00.png, light01.png, light02.png, light03.png
+
+**Draw BlackBorder**: Draws a black border around the Zip Mover.
+
+**Rope Color**: The rope's base color.
+
+**Rope LightColor**: The rope's highlight color.
+
+**Rope ShadowColor**: The rope's shadow color.
+
+**Sound Event**: The sound event that plays when the Zip Mover is activated.
 
 ## [Strawberry Jam] Flag Breaker Box 
 *`CommunalHelper/SJ/FlagBreakerBox`*
