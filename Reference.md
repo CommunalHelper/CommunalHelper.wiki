@@ -98,6 +98,7 @@
 - [[Strawberry Jam] Wormhole Booster](#strawberry-jam-wormhole-booster)
 - [[Strawberry Jam] Laser Emitter](#strawberry-jam-laser-emitter)
 - [[Strawberry Jam] Paintbrush](#strawberry-jam-paintbrush)
+- [[Strawberry Jam] Pellet Emitter](#strawberry-jam-pellet-emitter)
 - [---------------------- TRIGGERS --------------------------](#-----------------------triggers---------------------------)
 - [[Strawberry Jam] Show Hitbox Trigger](#strawberry-jam-show-hitbox-trigger)
 - [[Strawberry Jam] Oshiro Attack Time Trigger](#strawberry-jam-oshiro-attack-time-trigger)
@@ -113,6 +114,7 @@
 - [Cloudscape Lightning Configuration](#cloudscape-lightning-configuration)
 - [Stop Lightning Controller Trigger](#stop-lightning-controller-trigger)
 - [Configure Elytra Trigger](#configure-elytra-trigger)
+- [Configure Dream Tunnel Dash Trigger](#configure-dream-tunnel-dash-trigger)
 - [Follow Shapeshifter Path Trigger](#follow-shapeshifter-path-trigger)
 - [Solar Elevator Level Trigger](#solar-elevator-level-trigger)
 - [Cloudscape](#cloudscape)
@@ -496,6 +498,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Enable**: Whether to always enable or always disable underwater sound modifiers.
 
 **Dash SFX**: Whether to also affect the additional in-water dash sound effect.
+
+**Flag**: Specifies which flag has to be enabled for this controller to have an effect. Leave empty for this controller to have an effect all the time.
 
 ## Timed Trigger Spikes
 *`CommunalHelper/TimedTriggerSpikesUp`*
@@ -1638,6 +1642,46 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 - ### Laser Emitter (Down) [Strawberry Jam]
 - ### Laser Emitter (Left) [Strawberry Jam]
 - ### Laser Emitter (Right) [Strawberry Jam]
+**Color**: Colour of the laser emitted.
+
+**Color Channel**: Colour of linked zip movers that will be triggered if enabled.
+
+**Alpha**: Base alpha if flickering is disabled.
+
+**Flicker**: Whether or not the laser beam should flicker.
+
+**Thickness**: The thickness of the beam and killbox, where the middle third is rendered at twice the alpha of the rest.
+
+**Kill Player**: Whether or not the laser beam should kill the player on contact.
+
+**Collide WithSolids**: Whether or not the laser beam will stop at solids.
+
+**Disable Lasers**: Whether or not the laser beam will disable other lasers with the same colour channel.
+
+**Trigger ZipMovers**: Whether or not the laser beam will trigger zip movers with the same colour channel.
+
+**Style**: The rendering style to use. Simple will display a single sprite, Tinted will tint an overlay with the laser colour.
+
+**Leniency**: Shrinks the collider hitbox by this many pixels either side. Defaults to 1.
+
+**Beam AboveEmitter**: Whether or not the beam should be rendered above the emitter sprite.
+
+**Emitter ColliderWidth**: The width of the emitter if it were pointing up or down. Defaults to 14.
+
+**Emitter ColliderHeight**: The height of the emitter if it were pointing up or down. Defaults to 6.
+
+**Emit Sparks**: Whether the laser should emit sparks if it collides with a solid. Defaults to true.
+
+**Orientation**: The direction the emitter faces.
+
+**Use TintOverlay**: Whether or not to tint the emitter sprite with the laser color.
+
+**Flag Action**: The action to perform on the flag (if provided) when the laser is triggered.
+
+**Flag Name**: The name of the flag that will be set when the laser is triggered.
+
+**Sprite Name**: The name of the custom emitter sprite ID to use. Leave blank to use the default sprite.
+
 ## [Strawberry Jam] Paintbrush
 *`CommunalHelper/SJ/Paintbrush`*
 
@@ -1649,6 +1693,51 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 - ### Paintbrush (Left, Pink) [Strawberry Jam]
 - ### Paintbrush (Right, Blue) [Strawberry Jam]
 - ### Paintbrush (Right, Pink) [Strawberry Jam]
+**Cassette Index**: The cassette color on which to fire. Defaults to Blue. The charging animation will play in the previous tick.
+
+**Kill Player**: Whether or not the beam will kill the player on contact.
+
+**Collide WithSolids**: Whether or not the beam will stop at solids.
+
+**Half Length**: If set to true, the beam will only stay on for half the length of a cassette swap (one tick).
+
+**Orientation**: The direction the paintbrush faces.
+
+## [Strawberry Jam] Pellet Emitter
+*`CommunalHelper/SJ/PelletEmitter`*
+
+- ### Pellet Emitter (Up, Blue) [Strawberry Jam]
+- ### Pellet Emitter (Up, Pink) [Strawberry Jam]
+- ### Pellet Emitter (Up, Both) [Strawberry Jam]
+- ### Pellet Emitter (Down, Blue) [Strawberry Jam]
+- ### Pellet Emitter (Down, Pink) [Strawberry Jam]
+- ### Pellet Emitter (Down, Both) [Strawberry Jam]
+- ### Pellet Emitter (Left, Blue) [Strawberry Jam]
+- ### Pellet Emitter (Left, Pink) [Strawberry Jam]
+- ### Pellet Emitter (Left, Both) [Strawberry Jam]
+- ### Pellet Emitter (Right, Blue) [Strawberry Jam]
+- ### Pellet Emitter (Right, Pink) [Strawberry Jam]
+- ### Pellet Emitter (Right, Both) [Strawberry Jam]
+**Pellet Speed**: The speed at which pellets will travel, in pixels per second. Defaults to 100.
+
+**Pellet Count**: The number of pellets to fire at once. Defaults to 1.
+
+**Pellet Delay**: The delay in seconds between each shot, if pelletCount is greater than 1. Defaults to 0.25.
+
+**Cassette Index**: The cassette color on which to fire. Defaults to Blue.
+
+**Orientation**: The direction the emitter faces.
+
+**Kill Player**: Whether or not the emitter hitbox should kill the player.
+
+**Collide WithSolids**: Whether or not shots should collide with solids. Defaults to true.
+
+**Wiggle Frequency**: The number of times the pellet should wiggle back and forth per second. Defaults to 2.
+
+**Wiggle Amount**: The amplitude of the wiggle. Defaults to 2. Set to 0 to disable wiggling, causing pellets to travel in a straight line.
+
+**Wiggle Hitbox**: Whether or not the pellet hitbox should move following the wiggle.
+
 ## ---------------------- TRIGGERS --------------------------
 ## [Strawberry Jam] Show Hitbox Trigger
 *`CommunalHelper/SJ/ShowHitboxTrigger`*
@@ -1794,6 +1883,29 @@ The elytra is deployed with a keybind configured in mod settings.
 Default is W on keyboard, and Left Shoulder on controller.
 
 **Infinite**: If this trigger enables the elytra, this option will make it so that deploying the elytra does not consume a dash. Note that this can potentially be used to build infinite height (over long distances).
+
+**Disable ReverseVerticalMomentum**: Disables the vertical boost the player gets when deploying the elytra facing the opposite direction they are moving.
+
+## Configure Dream Tunnel Dash Trigger
+*`CommunalHelper/ConfigureDreamTunnelDashTrigger`*
+
+- ### Configure Dream Tunnel Dash
+**Allow Redirect**: Whether to allow redirecting dream tunnel dashes. Each redirect will consume a dream tunnel dash (not a normal dash!) or fail if the player has none left.
+
+**Allow SameDirectionRedirect**: Whether to allow redirecting dream tunnel dashes in the same direction as the player is currently travelling, optionally to gain speed.
+
+**Same DirectionSpeedMultiplier**: If "Allow Same Direction Redirect" is checked, specifies the speed multiplier given when redirecting in the same direction. Does nothing otherwise. Defaults to 1 (no speed gain).
+
+**Use EntryDirection**: Whether to use the player's entry angle into the solid as the dream tunnel dash direction instead of the direction in which they dashed.
+
+**Speed Configuration**: Specifies what speed to use for dream tunnel dashes.
+Default: uses the default speed of 240 pixels per second.
+Never Slow Down: uses the player's speed if it is faster than the default and the default speed otherwise.
+Use Custom Speed: uses the speed defined in the "Custom Speed" field (measured in pixels per second).
+
+**Custom Speed**: If the "Speed Configuration" field is set to "Use Custom Speed", this specifies the speed of dream tunnel dashes (measured in pixels per second). Does nothing otherwise.
+
+**Allow DashCancels**: Allows the dream tunnel dash to be cancelled before tunnelling through solids. Replicates vanilla behavior of being able to instant hyper, for example, on dream blocks.
 
 ## Follow Shapeshifter Path Trigger
 *`CommunalHelper/FollowShapeshifterPathTrigger`*
