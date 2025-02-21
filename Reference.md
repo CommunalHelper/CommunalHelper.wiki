@@ -1890,7 +1890,7 @@ Default is W on keyboard, and Left Shoulder on controller.
 *`CommunalHelper/ConfigureDreamTunnelDashTrigger`*
 
 - ### Configure Dream Tunnel Dash
-**Allow Redirect**: Whether to allow redirecting dream tunnel dashes. Each redirect will consume a dream tunnel dash (not a normal dash!) or fail if the player has none left.
+**Allow Redirect**: Whether to allow redirecting dream tunnel dashes. Each redirect will consume either a dream tunnel dash or normal dash (depending on if "Redirect Consumes Normal Dash" is checked) or fail if the player has none left.
 
 **Allow SameDirectionRedirect**: Whether to allow redirecting dream tunnel dashes in the same direction as the player is currently travelling, optionally to gain speed.
 
@@ -1906,6 +1906,8 @@ Use Custom Speed: uses the speed defined in the "Custom Speed" field (measured i
 **Custom Speed**: If the "Speed Configuration" field is set to "Use Custom Speed", this specifies the speed of dream tunnel dashes (measured in pixels per second). Does nothing otherwise.
 
 **Allow DashCancels**: Allows the dream tunnel dash to be cancelled before tunnelling through solids. Replicates vanilla behavior of being able to instant hyper, for example, on dream blocks.
+
+**Redirect ConsumesNormalDash**: Whether dream tunnel dash redirects should consume the player's normal dashes instead of their dream tunnel dashes.
 
 ## Follow Shapeshifter Path Trigger
 *`CommunalHelper/FollowShapeshifterPathTrigger`*
