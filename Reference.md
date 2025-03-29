@@ -4,6 +4,7 @@
 
 - [Dream Refill](#dream-refill)
 - [Dream Jellyfish](#dream-jellyfish)
+- [Dream Theo Crystal](#dream-theo-crystal)
 - [Dream Booster](#dream-booster)
 - [Segment Dream Booster](#segment-dream-booster)
 - [Curved Dream Booster](#curved-dream-booster)
@@ -140,6 +141,9 @@
 **Bubble**: Whether the entity should hover in the air before being grabbed.
 
 **Tutorial**: Whether the entity should show the usage tutorial.
+
+## Dream Theo Crystal
+*`CommunalHelper/DreamTheoCrystal`*
 
 ## Dream Booster
 *`CommunalHelper/DreamBoosterAny`*
@@ -463,6 +467,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Shake OnCollision**: Whether this Cassette Move Block should start shaking if it collides with a solid for longer than the default break time.
 
+**No Debris**: Whether this Cassette Move Block should not spawn debris when it breaks.
+
 ## Cassette Swap Block
 *`CommunalHelper/CassetteSwapBlock`*
 
@@ -543,7 +549,7 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 ## Dream Zip Mover
 *`CommunalHelper/DreamZipMover`*
 
-**Below**: Determines whether the Dream Move Block should render below foreground tiles.
+**Below**: Determines whether the Dream Zip Mover should render below foreground tiles.
 
 **No Return**: Whether the Dream Zip Mover should return to its starting point or not.
 
@@ -615,6 +621,8 @@ When a linked zipper gets activated, all other zippers linked to that rope color
 
 **No Collide**: Whether the Dream Move Block should go through solids.
 
+**No CollideSteer**: Force-allow this block to go through solids when it is steerable.
+
 **Feather Mode**: Whether the Dream Move Block has the Dream Block Feather controls enabled.
 
 **One Use**: Whether the Dream Move Block should shatter upon exit.
@@ -626,6 +634,8 @@ When a linked zipper gets activated, all other zippers linked to that rope color
 **Regen Time**: The time it takes for this Dream Move Block to respawn after breaking in seconds.
 
 **Shake OnCollision**: Whether this Dream Move Block should start shaking if it collides with a solid for longer than the default break time.
+
+**No Debris**: Whether this Dream Move Block should not spawn debris when it breaks.
 
 ## Dream Falling Block
 *`CommunalHelper/DreamFallingBlock`*
@@ -799,6 +809,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 
 **Shake OnCollision**: Whether this Connected Move Block should start shaking if it collides with a solid for longer than the default break time.
 
+**No Debris**: Whether this Connected Move Block should not spawn debris when it breaks.
+
 ## Connected Temple Cracked Block
 *`CommunalHelper/ConnectedTempleCrackedBlock`*
 
@@ -860,6 +872,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **Regen Time**: The time it takes for this Equation Move Block to respawn after breaking in seconds.
 
 **Shake OnCollision**: Whether this Equation Move Block should start shaking if it collides with a solid for longer than the default break time.
+
+**No Debris**: Whether this Equation Move Block should not spawn debris when it breaks.
 
 ## Bouncy Panel
 *`CommunalHelper/BouncyPanel`*
@@ -1102,6 +1116,8 @@ Please note that these images will be recolored in-game and so they must prefera
 **Regen Time**: The time it takes for this Move Swap Block to respawn after breaking in seconds.
 
 **Shake OnCollision**: Whether this Move Swap Block should start shaking if it collides with a solid for longer than the default break time.
+
+**No Debris**: Whether this Move Swap Block should not spawn debris when it breaks.
 
 ## Player Bubble Region
 *`CommunalHelper/PlayerBubbleRegion`*
