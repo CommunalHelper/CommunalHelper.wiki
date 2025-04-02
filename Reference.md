@@ -1531,6 +1531,9 @@ The folder must include: block.png, cog.png, innercog##.png, light00.png, light0
 
 **Sound Event**: The sound event that plays when the Zip Mover is activated.
 
+**Slow**: Makes the Zip Mover slower.
+To make up for the slower speed, it slams harder, allowing for more liftspeed.
+
 ## [Strawberry Jam] Flag Breaker Box 
 *`CommunalHelper/SJ/FlagBreakerBox`*
 
