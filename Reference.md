@@ -1055,6 +1055,18 @@ Defaults to empty string, which means that there is no counter and only the firs
 
 **Weak Right**: Whether this Melvin can be dashed into from the right.
 
+**Sprite Dir**: A path to custom sprites to use, relative to Graphics/Atlases/Gameplay.
+The sprites should follow the same format as the default ones, which can be found in Graphics/Atlases/Gameplay/objects/CommunalHelper/melvin.
+If left empty, the default sprites will be used.
+
+**Fill Color**: The fill color of this Melvin.
+
+**Activate ParticleColor**: The color of the particles emitted when this Melvin activates.
+
+**Attack ParticleColor**: The color of the particles emitted when this Melvin attacks.
+
+**Attack ParticleFadeColor**: The fade color of the particles emitted when this Melvin attacks.
+
 ## Move Block Redirect
 *`CommunalHelper/MoveBlockRedirect`*
 
@@ -1325,8 +1337,12 @@ Check the log if something goes wrong, you'll find the error messages there.
 
 **Inactive Color**: This block's button colors when it is inactive.
 
-**SpirialisBug**: This toggles a legacy behavior where dependent on load order, Spirialis Helper will disable the Lift Boost Cap of an Aero Block.
-Turning this on effectively makes your momentum much stronger than normal from aeroblocks in most, but not all, cases.
+**SpirialisBug**: This enables a bug where Spirialis Helper will override the player's jump speed with the boost from an Aero Block, even when Spirialis Helper is not enabled.
+This effectively makes your vertical momentum much stronger than normal from aeroblocks in most, but not all, cases.
+(Legacy, replace this block for an improved version of this toggle.)
+
+**SpirialisBugV2**: This enables a legacy behavior (originally caused by Spirialis Helper) where the player's jump speed will be overridden with the boost from an Aero Block.
+Turning this on effectively makes your vertical momentum from Aero Blocks much stronger than normal in most cases.
 
 ## Aero Block Slingshot
 *`CommunalHelper/AeroBlockSlingshot`*
@@ -1587,6 +1603,8 @@ Sets a flag when photosensitive mode is enabled.
 **Edge Thickness**: How thick this loop block's edges are, measured in tiles.
 
 **Color**: The hexadecimal color code for this block's tint.
+
+**No Hole**: Whether the block should have no hole in the center.
 
 **Texture**: The path to this loop block's texture in the Gameplay atlas. Leave at default value or empty for the default texture (original texture from Strawberry Jam).
 
@@ -1927,6 +1945,8 @@ Use Custom Speed: uses the speed defined in the "Custom Speed" field (measured i
 **Allow DashCancels**: Allows the dream tunnel dash to be cancelled before tunnelling through solids. Replicates vanilla behavior of being able to instant hyper, for example, on dream blocks.
 
 **Redirect ConsumesNormalDash**: Whether dream tunnel dash redirects should consume the player's normal dashes instead of their dream tunnel dashes.
+
+**Allow Transitions**: Whether to allow screen transitions while dream tunnel dashing.
 
 ## Follow Shapeshifter Path Trigger
 *`CommunalHelper/FollowShapeshifterPathTrigger`*
