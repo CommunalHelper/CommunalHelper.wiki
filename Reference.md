@@ -1506,6 +1506,10 @@ Requires a Blackhole in the background, does not work if it is in the foreground
 
 **Bloom OffsetY**: The Y offset from the entity's position at which to place the BloomPoint.  Defaults to 0.
 
+**Death AnimationIds**: A list of animation IDs to treat as "death" animations, that is, when the targeted entities' Sprites start playing one of these animations, their light/bloom will fade out.
+
+**Respawn AnimationIds**: A list of animation IDs to treat as "respawn" animations, that is, when the targeted entities' Sprites start playing one of these animations, their light/bloom will fade back in.
+
 ## Poison Gas
 *`CommunalHelper/PoisonGas`*
 
@@ -1774,6 +1778,11 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 **Wiggle Amount**: The amplitude of the wiggle. Defaults to 2. Set to 0 to disable wiggling, causing pellets to travel in a straight line.
 
 **Wiggle Hitbox**: Whether or not the pellet hitbox should move following the wiggle.
+
+- ### Dream Tunnel Blocker
+**Block DreamTunnelDashes**: Whether to prevent dream tunneling when dashing into a solid covered by this entity.
+
+**Block DreamDashes**: Whether to prevent dream dashing when dashing into a dream block covered by this entity.
 
 ## ---------------------- TRIGGERS --------------------------
 ## [Strawberry Jam] Show Hitbox Trigger
