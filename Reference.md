@@ -297,6 +297,8 @@ The default value was arbitrarily chosen to be 0.2s.
 
 - ### Attached Wall Booster (Right)
 - ### Attached Wall Booster (Left)
+- ### Attached Ice Wall (Right)
+- ### Attached Ice Wall (Left)
 **Left**: Whether the Attached Wall Booster should attach to the left sides of solids.
 
 **Not CoreMode**: Whether the Attached Wall Booster should ignore the current Core Mode and be in Ice Mode when entering the room.
@@ -309,6 +311,10 @@ If set to Always Hot/Cold, it will completely ignore the Core Mode and always st
 **Legacy Boost**: Makes this Attached Wall Booster apply the expected speed boost to the player.
 If disabled, the vertical boost is applied twice if the player isn't moving horizontally, due to a bug that was accidentally introduced in 1.11.2.
 Also, if disabled, this entity is reskinned with a variant of the wall booster textures.
+
+**Sprite**: Either the sprite ID or directory path for a custom sprite.
+
+**Sprite Offset**: How much to offset the sprite along the X axis.
 
 ## Station Block
 *`CommunalHelper/StationBlock`*
@@ -388,6 +394,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Bouncy**: Whether the box should bounce away from the player when dashed into.
 
 **Reverse**: Whether the box should reverse one-way/force directions instead of toggling on/off
+
+**Switch Flag**: This flag will be set to true while the tracks are ON and false while the tracks are OFF.
 
 ## Custom Cassette Block
 *`CommunalHelper/CustomCassetteBlock`*
@@ -927,6 +935,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 - ### Surface Sound Panel (Up)
 - ### Surface Sound Panel (Left)
 - ### Surface Sound Panel (Right)
+**Override AllowStaticMovers**: Enable a hack that allows this entity to attach to SolidTiles, among other things.
+
 **Orientation**: The way this panel is facing. Up for changing the top sound index, Left & Right for the climbing sounds.
 
 **Sound Index**: The index associated with the surface sounds played on this panel.
@@ -943,6 +953,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **Chain Length**: The length of the chain holding the block, which will be unable to go past this distance.
 
 **Direction**: The only direction in which this block will travel.
+
+**Retract SpeedModifier**: Multiplier for the retract speed of the Kevin (1.0 = normal Kevin retract speed).
 
 **Centered Chain**: Renders only one chain at the horizontal or vertical center of this block, depending on the direction.
 
@@ -1026,6 +1038,8 @@ Defaults to empty string, which means all entries can be used multiple times.
 Defaults to empty string, which means that there is no counter and only the first hint will be available.
 
 **Select NextHint**: If true, the selector defined in selectorCounter will be automatically incremented when a hint is shown. Defaults to false.
+
+**Flag WhileReading**: This flag will be true while a hint is being read.
 
 ## Input Flag Controller
 *`CommunalHelper/InputFlagController`*
@@ -1932,6 +1946,17 @@ Default is W on keyboard, and Left Shoulder on controller.
 
 **Disable ReverseVerticalMomentum**: Disables the vertical boost the player gets when deploying the elytra facing the opposite direction they are moving.
 
+**Revert OnLeave**: Whether to revert this trigger's effects when the player leaves it.
+
+**Revert OnDeath**: Whether to revert this trigger's effects when the player dies.
+
+**Only Once**: Whether this trigger should only activate once per room load.
+
+**Flag**: The flag this trigger should react to. Leave empty for this trigger to not be affected by flags.
+
+**Flag Inverted**: If checked, the trigger will be disabled when the flag is active.
+If unchecked, the trigger will be enabled when the flag is active.
+
 ## Configure Dream Tunnel Dash Trigger
 *`CommunalHelper/ConfigureDreamTunnelDashTrigger`*
 
@@ -1956,6 +1981,19 @@ Use Custom Speed: uses the speed defined in the "Custom Speed" field (measured i
 **Redirect ConsumesNormalDash**: Whether dream tunnel dash redirects should consume the player's normal dashes instead of their dream tunnel dashes.
 
 **Allow Transitions**: Whether to allow screen transitions while dream tunnel dashing.
+
+**Bounce OnCollision**: Whether the player should bounce on collision with a dream block while dream tunnel dashing.
+
+**Revert OnLeave**: Whether to revert this trigger's effects when the player leaves it.
+
+**Revert OnDeath**: Whether to revert this trigger's effects when the player dies.
+
+**Only Once**: Whether this trigger should only activate once per room load.
+
+**Flag**: The flag this trigger should react to. Leave empty for this trigger to not be affected by flags.
+
+**Flag Inverted**: If checked, the trigger will be disabled when the flag is active.
+If unchecked, the trigger will be enabled when the flag is active.
 
 ## Follow Shapeshifter Path Trigger
 *`CommunalHelper/FollowShapeshifterPathTrigger`*
