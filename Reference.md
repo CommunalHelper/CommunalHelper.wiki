@@ -1358,6 +1358,9 @@ This effectively makes your vertical momentum much stronger than normal from aer
 **SpirialisBugV2**: This enables a legacy behavior (originally caused by Spirialis Helper) where the player's jump speed will be overridden with the boost from an Aero Block.
 Turning this on effectively makes your vertical momentum from Aero Blocks much stronger than normal in most cases.
 
+**Wallbounce Leniency**: Allows wallbounces up to all 5 pixels of horizontal leniency to receive the boost from this block instead of only ones within the first 3 pixels.
+This prevents there from being a 2 pixel window where you can wallbounce without receiving the boost.
+
 ## Aero Block Slingshot
 *`CommunalHelper/AeroBlockSlingshot`*
 
