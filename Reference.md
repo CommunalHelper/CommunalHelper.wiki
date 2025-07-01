@@ -1949,6 +1949,9 @@ Default is W on keyboard, and Left Shoulder on controller.
 
 **Disable ReverseVerticalMomentum**: Disables the vertical boost the player gets when deploying the elytra facing the opposite direction they are moving.
 
+**Update CooldownInEveryState**: Whether the elytra cooldown is constantly decreasing in every state except the elytra state. If disabled, the elytra cooldown only decreased in the normal player state.
+The default value for this is ON, but the old elytra behavior would correspond to this option being OFF.
+
 **Revert OnLeave**: Whether to revert this trigger's effects when the player leaves it.
 
 **Revert OnDeath**: Whether to revert this trigger's effects when the player dies.
