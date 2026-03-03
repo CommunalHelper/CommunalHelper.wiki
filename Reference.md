@@ -412,6 +412,18 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **Old ConnectionBehavior**: Force the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
 
+**Sprite Path**: Path to a folder to use for custom sprites, starting from Graphics/Atlases/Gameplay. The following textures must be defined:
+- solid: Used when the block is currently active.
+- pressed00 to pressed03: Used when the block is currently inactive, with the number of the texture corresponding to the block's index (00 for blue, 01 for pink, 02 for yellow, 03 for green).
+If left empty, the default textures will be used.
+
+**Side Alpha**: The alpha (opacity) of the darker rectangle at the bottom of the block. 0 will make it fully transparent, 1 will make it fully opaque.
+
+**Held**: Whether this Cassette Block is activated by holding the manual cassette key binding (using the Manual Cassette Controller).
+This only works if this block's index is 0 or 1:
+- index 0: ACTIVE when key is HELD.
+- index 1: INACTIVE when key is HELD.
+
 ## Cassette Falling Block
 *`CommunalHelper/CassetteFallingBlock`*
 
@@ -426,6 +438,18 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Custom Color**: Optional hexadecimal color code, visual-only change.
 
 **Old ConnectionBehavior**: Force the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+
+**Sprite Path**: Path to a folder to use for custom sprites, starting from Graphics/Atlases/Gameplay. The following textures must be defined:
+- solid: Used when the block is currently active.
+- pressed00 to pressed03: Used when the block is currently inactive, with the number of the texture corresponding to the block's index (00 for blue, 01 for pink, 02 for yellow, 03 for green).
+If left empty, the default textures will be used.
+
+**Side Alpha**: The alpha (opacity) of the darker rectangle at the bottom of the block. 0 will make it fully transparent, 1 will make it fully opaque.
+
+**Held**: Whether this Cassette Block is activated by holding the manual cassette key binding (using the Manual Cassette Controller).
+This only works if this block's index is 0 or 1:
+- index 0: ACTIVE when key is HELD.
+- index 1: INACTIVE when key is HELD.
 
 ## Cassette Zip Mover
 *`CommunalHelper/CassetteZipMover`*
@@ -449,6 +473,20 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Custom Color**: Optional hexadecimal color code, visual-only change.
 
 **Old ConnectionBehavior**: Force the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+
+**Sprite Path**: Path to a folder to use for custom sprites, starting from Graphics/Atlases/Gameplay. The following textures must be defined:
+- solid: Used when the block is currently active.
+- pressed00 to pressed03: Used when the block is currently inactive, with the number of the texture corresponding to the block's index (00 for blue, 01 for pink, 02 for yellow, 03 for green).
+- x, xPressed: Used for the cross if "No Return" is checked.
+- cog, cogPressed, cogWhite: Used for the cogs.
+If left empty, the default textures will be used.
+
+**Side Alpha**: The alpha (opacity) of the darker rectangle at the bottom of the block. 0 will make it fully transparent, 1 will make it fully opaque.
+
+**Held**: Whether this Cassette Block is activated by holding the manual cassette key binding (using the Manual Cassette Controller).
+This only works if this block's index is 0 or 1:
+- index 0: ACTIVE when key is HELD.
+- index 1: INACTIVE when key is HELD.
 
 ## Cassette Move Block
 *`CommunalHelper/CassetteMoveBlock`*
@@ -477,6 +515,21 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 
 **No Debris**: Whether this Cassette Move Block should not spawn debris when it breaks.
 
+**Sprite Path**: Path to a folder to use for custom sprites, starting from Graphics/Atlases/Gameplay. The following textures must be defined:
+- solid: Used when the block is currently active.
+- pressed00 to pressed03: Used when the block is currently inactive, with the number of the texture corresponding to the block's index (00 for blue, 01 for pink, 02 for yellow, 03 for green).
+- arrow00 to arrow07, arrowPressed00 to arrowPressed07, arrowHighlight00 to arrowHighlight07, arrowHighlightPressed00 to arrowHighlightPressed07: Used for the arrow.
+- x, xPressed, xHighlight, xHighlightPressed: Used for the breaking cross.
+- debris00 to debris02: Used for the debris.
+If left empty, the default textures will be used.
+
+**Side Alpha**: The alpha (opacity) of the darker rectangle at the bottom of the block. 0 will make it fully transparent, 1 will make it fully opaque.
+
+**Held**: Whether this Cassette Block is activated by holding the manual cassette key binding (using the Manual Cassette Controller).
+This only works if this block's index is 0 or 1:
+- index 0: ACTIVE when key is HELD.
+- index 1: INACTIVE when key is HELD.
+
 ## Cassette Swap Block
 *`CommunalHelper/CassetteSwapBlock`*
 
@@ -493,6 +546,20 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Custom Color**: Optional hexadecimal color code, visual-only change.
 
 **Old ConnectionBehavior**: Force the old texture connection behavior (cassette entities connect to anything around them that is on the same index).
+
+**Sprite Path**: Path to a folder to use for custom sprites, starting from Graphics/Atlases/Gameplay. The following textures must be defined:
+- solid: Used when the block is currently active.
+- pressed00 to pressed03: Used when the block is currently inactive, with the number of the texture corresponding to the block's index (00 for blue, 01 for pink, 02 for yellow, 03 for green).
+- x, xPressed: Used for the cross if "No Return" is checked.
+- target: Used for the path indicator rectangle.
+If left empty, the default textures will be used.
+
+**Side Alpha**: The alpha (opacity) of the darker rectangle at the bottom of the block. 0 will make it fully transparent, 1 will make it fully opaque.
+
+**Held**: Whether this Cassette Block is activated by holding the manual cassette key binding (using the Manual Cassette Controller).
+This only works if this block's index is 0 or 1:
+- index 0: ACTIVE when key is HELD.
+- index 1: INACTIVE when key is HELD.
 
 ## Cassette Jump Fix Controller
 *`CommunalHelper/CassetteJumpFixController`*
@@ -547,6 +614,8 @@ Also, if disabled, this entity is reskinned with a variant of the wall booster t
 **Reusable**: Setting this to true will make the spike reusable and can be triggered multi-times.
 
 **ReusableTimer**: The time the spike will cost to be reusable when "Reusable" is set to true.
+
+**Legacy Behavior**: Whether the player can climb up walls under triggered sideways spikes and die.
 
 ## Connected Solid Extension
 *`CommunalHelper/SolidExtension`*
@@ -819,6 +888,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 
 **No Debris**: Whether this Connected Move Block should not spawn debris when it breaks.
 
+**Redirect IsPersistent**: Whether the effects of any Move Block Redirects on this block should persist after this block breaks and respawns.
+
 ## Connected Temple Cracked Block
 *`CommunalHelper/ConnectedTempleCrackedBlock`*
 
@@ -882,6 +953,8 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **Shake OnCollision**: Whether this Equation Move Block should start shaking if it collides with a solid for longer than the default break time.
 
 **No Debris**: Whether this Equation Move Block should not spawn debris when it breaks.
+
+**Redirect IsPersistent**: Whether the effects of any Move Block Redirects on this block should persist after this block breaks and respawns.
 
 ## Bouncy Panel
 *`CommunalHelper/BouncyPanel`*
@@ -992,6 +1065,9 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **Extra Joints**: The additional 'chain nodes' this chain has. Used to make the chain longer without distancing the endpoints of the chain any further away from eachother.
 
 **Texture**: This chain's texture.
+
+**Update Offscreen**: Whether the chain physics should be calculated even if the chain is currently off-screen.
+If you don't expect the chain to get broken off-screen, this is likely safe to disable, reducing lag in large rooms.
 
 ## Core Mode Music Controller
 *`CommunalHelper/CoreModeMusicController`*
@@ -1282,6 +1358,9 @@ Flings the player and holdables when below, before moving to the next position.
 *`CommunalHelper/MoveBlockGroup`*
 
 **Color**: The display color of this Move Block group.
+Does nothing if "Disable Pulse" is enabled.
+
+**Disable Pulse**: Whether to disable the colored pulsing of the arrows of Move Blocks in this group.
 
 **Sync Activation**: Whether all Move Blocks from this group are bound to activate simultaneously.
 
@@ -1315,10 +1394,14 @@ This field is only useful is this entity has at least one node.
 *`CommunalHelper/AeroBlockCharged`*
 
 - ### Charged Aero Block
+- ### Charged Aero Block (Cassette, 0 - Blue)
+- ### Charged Aero Block (Cassette, 1 - Rose)
+- ### Charged Aero Block (Cassette, 2 - Bright Sun)
+- ### Charged Aero Block (Cassette, 3 - Malachite)
 **Button Sequence**: Text that describes how the buttons of this block are shown and hidden as the block moves to each node. It is parsed by the entity, so this field must follow a specified format:
 
-For each node, you can have the LEFT, RIGHT, and TOP buttons enabled or not.
-To combine multiple buttons, use the + operator. For instance: LEFT+RIGHT represents both the left and right button enabled, while the top one is off.
+For each node, you can have the LEFT, RIGHT, and TOP buttons either enabled or not.
+To combine multiple buttons, use a "+" symbol. For instance: LEFT+RIGHT represents both the left and right button being enabled, while the top one is not.
 
 There are other keywords that represent multiple buttons at once: HORIZONTAL, VERTICAL, ALL, NONE:
   * HORIZONTAL = LEFT + RIGHT
@@ -1326,13 +1409,13 @@ There are other keywords that represent multiple buttons at once: HORIZONTAL, VE
   * ALL = TOP + LEFT + RIGHT
   * NONE: (no buttons)
 
-If you have multiple nodes, you must use the -&gt; operator (a hyphen followed by a right-chevron, aka. "greater than") to indicate that whatever follows is for the next node.
-For instance: LEFT+RIGHT -&gt; TOP will start the block with the left and right buttons on, and when the blocks moves at the next node, only the top button will be on.
-You don't necessarily have to write as many -&gt; transitions as nodes this entity has, because the button sequence will just loop back if it reaches its end before the block ends its node sequence.
-You must not have more transitions than nodes. In such a case, the extra button combinations are discarded.
+If you have multiple nodes, you must list the buttons for each node, separated by "-&gt;".
+For instance: LEFT+RIGHT -&gt; TOP will start the block with the left and right buttons on, and when the blocks moves to the next node, only the top button will be on.
+You don't necessarily have to write as many button combinations as the number of nodes this entity has, because the button sequence will loop if it is exhausted before the block reaches the end of its node sequence.
+However, you should not have more button combinations than nodes as the extra button combinations will be discarded.
 
-Every word can be lowercase (they are case-insensitive).
-Other words that are not LEFT, RIGHT, TOP, HORIZONTAL, VERTICAL, ALL, NONE, will be dismissed and a warning will be printed in the log.
+Word capitalization does not matter.
+Words that are not LEFT, RIGHT, TOP, HORIZONTAL, VERTICAL, ALL or NONE will be dismissed and a warning will be printed in the log.
 Leading & trailing whitespaces are discarded, so feel free to format the string the way you prefer.
 
 Here are more examples of valid sequences:
@@ -1341,25 +1424,33 @@ Here are more examples of valid sequences:
   * right-&gt;left-&gt;tOP-&gt;All
   * ALL -&gt; none + LEFT+right -&gt; rIgHt
 
-Check the log if something goes wrong, you'll find the error messages there.
+If something goes wrong, check the log; you'll find the error messages there.
 
-**Hover**: Whether this block has a hovering "floating" movement to it. If disable, the block stays in place until it needs to move.
+**Hover**: Whether this block has a "floating" movement when idle. If disabled, the block stays in place until it needs to move.
 
-**Loop**: Whether this block's sequence has no ending. When the last node is reached, it loops back around to the initial position.
+**Loop**: Whether when the last node of this block's sequence is reached, it should loop back around to the initial position instead of becoming inactive.
 
-**Active Color**: This block's button and screen particles color when it is active (flying).
+**Active Color**: This block's button and screen particle color when it is active.
 
-**Inactive Color**: This block's button colors when it is inactive.
+**Inactive Color**: This block's button color when it is inactive.
 
 **SpirialisBug**: This enables a bug where Spirialis Helper will override the player's jump speed with the boost from an Aero Block, even when Spirialis Helper is not enabled.
-This effectively makes your vertical momentum much stronger than normal from aeroblocks in most, but not all, cases.
+This effectively makes your vertical momentum much stronger than normal from Aero Blocks in most, but not all, cases.
 (Legacy, replace this block for an improved version of this toggle.)
 
 **SpirialisBugV2**: This enables a legacy behavior (originally caused by Spirialis Helper) where the player's jump speed will be overridden with the boost from an Aero Block.
 Turning this on effectively makes your vertical momentum from Aero Blocks much stronger than normal in most cases.
 
-**Wallbounce Leniency**: Allows wallbounces up to all 5 pixels of horizontal leniency to receive the boost from this block instead of only ones within the first 3 pixels.
+**Wallbounce Leniency**: Allows wallbounces up to all 5 pixels of horizontal leniency to receive the boost from this block instead of only the first 3 pixels.
 This prevents there from being a 2 pixel window where you can wallbounce without receiving the boost.
+
+**Cassette Index**: The cassette index of this Charged Aero Block. If set to anything other than "None", the buttons on this block will (de)activate in sync with cassette blocks of this index.
+
+**Cassette Tempo**: The cassette tempo of this Charged Aero Block. See the tooltip of the "Tempo" field on Cassette Blocks for a thorough explanation.
+Does nothing if "Cassette Index" is set to "None".
+
+**Move OnCassetteTick**: Whether this block will move to the next node at the end of the current cassette tick if it has not already been activated.
+Does nothing if "Cassette Index" is set to "None".
 
 ## Aero Block Slingshot
 *`CommunalHelper/AeroBlockSlingshot`*
@@ -1526,6 +1617,11 @@ Requires a Blackhole in the background, does not work if it is in the foreground
 **Death AnimationIds**: A list of animation IDs to treat as "death" animations, that is, when the targeted entities' Sprites start playing one of these animations, their light/bloom will fade out.
 
 **Respawn AnimationIds**: A list of animation IDs to treat as "respawn" animations, that is, when the targeted entities' Sprites start playing one of these animations, their light/bloom will fade back in.
+
+**Flag**: A flag that should control the opacity of the light and bloom added to these entities.
+
+**Flag FadeTime**: The time in seconds it takes for the light and bloom to fade in/out on these entities when the flag in "Flag" is set/unset.
+Does nothing if "Flag" is not specified.
 
 ## Poison Gas
 *`CommunalHelper/PoisonGas`*
