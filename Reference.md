@@ -530,6 +530,9 @@ This only works if this block's index is 0 or 1:
 - index 0: ACTIVE when key is HELD.
 - index 1: INACTIVE when key is HELD.
 
+**Ignore**: Comma-separated list of entity placement names to ignore.
+e.g. "zipMover,XaphanHelper/FlagDashSwitch,templeCrackedBlock"
+
 ## Cassette Swap Block
 *`CommunalHelper/CassetteSwapBlock`*
 
@@ -728,7 +731,7 @@ When a linked zipper gets activated, all other zippers linked to that rope color
 
 **No Collide**: Whether the Dream Falling Block should go through solids.
 
-**Fall Distance**: The maximum distance this block can fall before the chains tightens and stops the block (in other words, the chain length).
+**Fall Distance**: The maximum distance (in pixels) this block can fall before the chain tightens and stops the block (in other words, the chain length).
 
 **Centered Chain**: Renders only one chain at the horizontal center of this block.
 
@@ -741,6 +744,9 @@ When a linked zipper gets activated, all other zippers linked to that rope color
 **Quick Destroy**: Makes this Dream Falling Block shatter a little faster.
 
 **Chain Texture**: The texture for this Dream Falling Block's chain (if chained).
+
+**Chain Below**: Determines if the chain should appear farther behind in the scene.
+Does nothing if 'Below' is also enabled.
 
 **Legacy LandingBehavior**: Whether the Dream Falling Block should not emit particles or make sound when landing, and immediately resume falling if the platform it lands on is removed.
 
@@ -890,6 +896,9 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 
 **Redirect IsPersistent**: Whether the effects of any Move Block Redirects on this block should persist after this block breaks and respawns.
 
+**Ignore**: Comma-separated list of entity placement names to ignore.
+e.g. "zipMover,XaphanHelper/FlagDashSwitch,templeCrackedBlock"
+
 ## Connected Temple Cracked Block
 *`CommunalHelper/ConnectedTempleCrackedBlock`*
 
@@ -955,6 +964,9 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **No Debris**: Whether this Equation Move Block should not spawn debris when it breaks.
 
 **Redirect IsPersistent**: Whether the effects of any Move Block Redirects on this block should persist after this block breaks and respawns.
+
+**Ignore**: Comma-separated list of entity placement names to ignore.
+e.g. "zipMover,XaphanHelper/FlagDashSwitch,templeCrackedBlock"
 
 ## Bouncy Panel
 *`CommunalHelper/BouncyPanel`*
@@ -1041,11 +1053,11 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 - ### Falling Block (Chained)
 **Tiletype**: Changes the visual appearance of this block.
 
-**Climb Fall**: Whether the block should start falling when the player is climbing it.
+**Climb Fall**: Whether this block should start falling when the player is climbing it.
 
-**Behind**: Whether this entity should appear farther behind in the scene or not.
+**Behind**: Whether this block and its chain should both appear farther behind in the scene.
 
-**Fall Distance**: The maximum distance this block can fall before the chains tightens and stops the block (in other words, the chain length).
+**Fall Distance**: The maximum distance (in pixels) this block can fall before the chain tightens and stops the block (in other words, the chain length).
 
 **Centered Chain**: Renders only one chain at the horizontal center of this block.
 
@@ -1056,6 +1068,11 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 **Indicator AtStart**: Makes the indicator (if enabled) visible before the block is triggered.
 
 **Chain Texture**: The texture for this Falling Block's chain.
+
+**Chain Behind**: Whether the chain should appear farther behind in the scene.
+Does nothing if 'Behind' is also enabled.
+
+**Static MoverForceShake**: Whether this block should shake for longer when triggered by an attached static mover (e.g. a spring).
 
 ## Chain
 *`CommunalHelper/Chain`*
@@ -1569,6 +1586,16 @@ Those cannot be changed until the specified time in this field has elapsed.
 **Semitone**: The note to play when this ring is crossed. You can input your own integer value if you want to go above or below the range available in the dropdown options.
 0 is C4, input negative integer to go below.
 
+**Volume**: How loud the played note is.
+
+**Parameters**: A semicolon-separated parameter list to be passed to the audio event when played.
+Each entry should be formatted as "&lt;paramName&gt;=&lt;paramValue&gt;", without spaces.
+e.g. "param_a=1.5;param_b=0;param_c=0.5"
+
+**Event Name**: The FMOD audio event the ring plays when crossed.
+
+**Color**: The ring's color, as RRGGBB.
+
 ## Badeline Boost (Keep Holdables)
 *`CommunalHelper/BadelineBoostKeepHoldables`*
 
@@ -1586,9 +1613,9 @@ Requires a Blackhole in the background, does not work if it is in the foreground
 ## Glow Controller
 *`CommunalHelper/GlowController`*
 
-**Light Whitelist**: A comma-separated list of fully qualified entity class names to apply VertexLights to.  Defaults to empty string.
+**Light Whitelist**: A comma-separated list of fully qualified entity class names or entity SIDs to apply VertexLights to.  Defaults to empty string.
 
-**Light Blacklist**: A comma-separated list of fully qualified entity class names to remove VertexLights from.  Defaults to empty string.
+**Light Blacklist**: A comma-separated list of fully qualified entity class names or entity SIDs to remove VertexLights from.  Defaults to empty string.
 
 **Light Color**: The colour to use for the lights, as a hex representation.  Defaults to white (FFFFFF).
 
@@ -1602,9 +1629,9 @@ Requires a Blackhole in the background, does not work if it is in the foreground
 
 **Light OffsetY**: The Y offset from the entity's position at which to place the VertexLight.  Defaults to 0.
 
-**Bloom Whitelist**: A comma-separated list of fully qualified entity class names to apply BloomPoints to.  Defaults to empty string.
+**Bloom Whitelist**: A comma-separated list of fully qualified entity class names or entity SIDs to apply BloomPoints to.  Defaults to empty string.
 
-**Bloom Blacklist**: A comma-separated list of fully qualified entity class names to remove BloomPoints and CustomBlooms from.  Defaults to empty string.
+**Bloom Blacklist**: A comma-separated list of fully qualified entity class names or entity SIDs to remove BloomPoints and CustomBlooms from.  Defaults to empty string.
 
 **Bloom Alpha**: The opacity of the bloom, ranging from 0 (invisible) to 1 (opaque).  Defaults to 1.
 
@@ -1904,8 +1931,8 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 - ### Show Hitbox [Strawberry Jam]
 Shows the hitboxes of specified entities while inside.
 
-**Type Names**: A comma-separated list of class names of the entities to show hitboxes when player is inside the trigger.
-Example: Celeste.Player,Celeste.CrystalStaticSpinner,Refill
+**Type Names**: A comma-separated list of class names or entity SIDs of the entities to show hitboxes when player is inside the trigger.
+Example: Celeste.Player,Celeste.CrystalStaticSpinner,Refill,FrostHelper/IceSpinner
 
 ## [Strawberry Jam] Oshiro Attack Time Trigger
 *`CommunalHelper/SJ/OshiroAttackTimeTrigger`*
