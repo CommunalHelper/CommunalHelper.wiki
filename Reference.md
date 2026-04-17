@@ -1238,6 +1238,9 @@ Please note that these images will be recolored in-game and so they must prefera
 
 **No Debris**: Whether this Move Swap Block should not spawn debris when it breaks.
 
+**Ignore**: Comma-separated list of entity placement names to ignore.
+e.g. "zipMover,XaphanHelper/FlagDashSwitch,templeCrackedBlock"
+
 ## Player Bubble Region
 *`CommunalHelper/PlayerBubbleRegion`*
 
