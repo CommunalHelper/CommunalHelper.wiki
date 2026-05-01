@@ -1927,6 +1927,71 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 
 **Block DreamDashes**: Whether to prevent dream dashing when dashing into a dream block covered by this entity.
 
+- ### Shape3D Entity
+**Depth**: The depth of this entity. Lower values mean more in the foreground.
+
+**Model Parameters**: A string containing the parameters for the generation of the 3D mesh.
+This consists of a mesh type followed by a colon and a comma-separated list of parameters for that type.
+The available mesh types are as follows:
+- gear:
+  1. The number of teeth of the gear. (integer)
+  2. The tooth depth of the gear. (float, 0.0 - 1.0)
+  3. The slope of the teeth of the gear. (float, 1.0 - inf)
+  4.The inner radius of the gear. (float, 0.0 - 1.0)
+  5. The thickness of the gear. (float)
+  6. The "scale" of the gear, equal to half its radius. (float)
+  7. The color of the gear. (color)
+- box:
+  1. The size of the box in the X direction. (float)
+  2. The size of the box in the Y direction. (float)
+  3. The size of the box in the Z direction. (float)
+  4. The color of the box. (color)
+- icosahedron:
+  1. The color of the icosahedron. (color)
+  2. The rainbowness of the icosahedron. (float, 0.0 - 1.0)
+  3. The radius of the icosahedron. (float)
+- icosphere:
+  1. The subdivision count of the ico sphere. A higher number gives a smoother sphere. (integer)
+  2. The color of the ico sphere. (color)
+  3. The rainbowness of the ico sphere. (float, 0.0 - 1.0)
+  4. The radius of the ico sphere. (float)
+- rock:
+  1. The color of the rock. (color)
+  2. The rainbowness of the rock. (float, 0.0 - 1.0)
+  3. The radius of the rock. (float)
+- halfring: 
+  1. The height of the half-ring. (float)
+  2. The thickness of the half-ring. (float)
+  3. The color of the half-ring. (color)
+- obj:
+  1. The path to a .obj file for this entity to use, starting at the mod root. (string)
+  (The mesh must be triangulated and have a clockwise vertex winding order per face.)
+  (Unfortunately, Blender has no support to change the winding order of a mesh, so meshes exported from Blender will have their faces rewound and their normals flipped automatically.)
+
+**Model Texture**: The path to a texture file for this entity to use, relative to Graphics/Atlases/Gameplay/FusionCollab2025/modelTextures.
+
+**Position= The X (left-right), Y (down-up), Z (back-forward) position of this entity in 3D space, where 1 unit**: The X (left-right), Y (down-up), Z (back-forward) position of this entity in 3D space, where 1 unit = 1 pixel.
+
+**Scale**: The The X (left-right), Y (down-up), Z (back-forward) scale of this entity in 3D space, where a scale of 1 means normal size.
+
+**Yaw**: The yaw rotation of this entity in 3D space, measured in degrees.
+
+**Pitch**: The pitch rotation of this entity in 3D space, measured in degrees.
+
+**Roll**: The roll rotation of this entity in 3D space, measured in degrees.
+
+**Speed Yaw**: The speed of the yaw rotation of this entity in 3D space, measured in degrees per second.
+
+**Speed Pitch**: The speed of the pitch rotation of this entity in 3D space, measured in degrees per second.
+
+**Speed Roll**: The speed of the roll rotation of this entity in 3D space, measured in degrees per second.
+
+**Tint**: The tint color of this entity.
+
+**Highlight Strength**: The edge highlight strength of this entity, between 0 (no edge highlight) and 1 (full edge highlight).
+
+**Rainbow Mix**: The rainbow mix strength of this entity, between 0 (no rainbow) and 1 (full rainbow).
+
 ## ---------------------- TRIGGERS --------------------------
 ## [Strawberry Jam] Show Hitbox Trigger
 *`CommunalHelper/SJ/ShowHitboxTrigger`*
