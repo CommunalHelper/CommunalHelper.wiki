@@ -1666,7 +1666,7 @@ Images should be 24x24px.
 ## [Strawberry Jam] Bullet Time Controller
 *`CommunalHelper/SJ/BulletTimeController`*
 
-- ### Bullet Time Controller [Strawberry Jam]
+- ### Bullet Time Controller
 Slows down time while the player has dashes.
 
 **Timerate**: The timerate that the game should run at while the player has dashes, as a multiplier of normal speed.
@@ -1678,7 +1678,7 @@ Slows down time while the player has dashes.
 ## [Strawberry Jam] Dash Zip Mover
 *`CommunalHelper/SJ/DashZipMover`*
 
-- ### Dash Zip Mover [Strawberry Jam]
+- ### Dash Zip Mover
 A zip mover that moves when the player dashes into it.
 
 **Sprite Path**: The path to the folder containing the Zip Mover sprites.
@@ -1700,7 +1700,7 @@ To make up for the slower speed, it slams harder, allowing for more liftspeed.
 ## [Strawberry Jam] Flag Breaker Box 
 *`CommunalHelper/SJ/FlagBreakerBox`*
 
-- ### Flag Breaker Box [Strawberry Jam]
+- ### Flag Breaker Box
 A Lightning Breaker Box that sets a flag when broken instead of turning off lightning in that room.
 
 **Flag**: The flag to be set or unset
@@ -1716,7 +1716,7 @@ Leave empty to not change song.
 ## [Strawberry Jam] Momentum Block
 *`CommunalHelper/SJ/MomentumBlock`*
 
-- ### Boost Block [Strawberry Jam]
+- ### Boost Block
 **Speed**: The speed magnitude to impart on the player.
 
 **Speed Flagged**: The speed magnitude to impart on the player when the given flag is set.
@@ -1731,7 +1731,7 @@ Leave blank for speed/direction to always be used.
 ## [Strawberry Jam] Photosensitive Flag Controller
 *`CommunalHelper/SJ/PhotosensitiveFlagController`*
 
-- ### Photosensitive Flag Controller [Strawberry Jam]
+- ### Photosensitive Flag Controller
 Sets a flag when photosensitive mode is enabled.
 
 **Flag**: The flag to set.
@@ -1739,14 +1739,14 @@ Sets a flag when photosensitive mode is enabled.
 ## [Strawberry Jam] Grab Temple Gate
 *`CommunalHelper/SJ/GrabTempleGate`*
 
-- ### Grab Temple Gate (Open) [Strawberry Jam]
-- ### Grab Temple Gate (Closed) [Strawberry Jam]
+- ### Grab Temple Gate (Open)
+- ### Grab Temple Gate (Closed)
 **Closed**: Whether the gate should initially be closed. This causes this gate to open when others close, and vice-versa.
 
 ## [Strawberry Jam] Loop Block
 *`CommunalHelper/SJ/LoopBlock`*
 
-- ### Loop Block [Strawberry Jam]
+- ### Loop Block
 **Edge Thickness**: How thick this loop block's edges are, measured in tiles.
 
 **Color**: The hexadecimal color code for this block's tint.
@@ -1758,7 +1758,7 @@ Sets a flag when photosensitive mode is enabled.
 ## [Strawberry Jam] Solar Elevator
 *`CommunalHelper/SJ/SolarElevator`*
 
-- ### Solar Elevator [Strawberry Jam]
+- ### Solar Elevator
 **Distance**: The height at which this elevator goes.
 
 **Time**: The time in seconds this elevator takes to move from one floor to the other.
@@ -1788,13 +1788,13 @@ The directory must contain a "front.png", "back.png", and "rails.png". Missing t
 ## [Strawberry Jam] Exploding Strawberry
 *`CommunalHelper/SJ/ExplodingStrawberry`*
 
-- ### Exploding Strawberry [Strawberry Jam]
+- ### Exploding Strawberry
 Strawberry that explodes when a pufferfish explodes.
 
 ## [Strawberry Jam] Expiring Dash Refill
 *`CommunalHelper/SJ/ExpiringDashRefill`*
 
-- ### Expiring Dash Refill [Strawberry Jam]
+- ### Expiring Dash Refill
 **One Use**: Whether this refill can only be used once.
 
 **Dash ExpirationTime**: The amount of time given before the dash is revoked if not used.
@@ -1804,7 +1804,7 @@ Strawberry that explodes when a pufferfish explodes.
 ## [Strawberry Jam] Air Time Music Controller
 *`CommunalHelper/SJ/AirTimeMusicController`*
 
-- ### Airtime Music Controller [Strawberry Jam]
+- ### Airtime Music Controller
 **Activation Threshold**: The amount of airtime in seconds required before the music parameter is enabled.
 
 **Music Param**: The music parameter that will be adjusted by this controller. Its value will be set to 1.0 when the airtime threshold is reached, and is 0.0 by default or when disabled.
@@ -1812,7 +1812,7 @@ Strawberry that explodes when a pufferfish explodes.
 ## [Strawberry Jam] Wormhole Booster
 *`CommunalHelper/SJ/WormholeBooster`*
 
-- ### Wormhole Booster [Strawberry Jam]
+- ### Wormhole Booster
 Booster that teleports you to the nearest of its kind, or kills you if none exist.
 
 **Death Color**: The color to use for the booster when it becomes deadly.
@@ -1822,10 +1822,10 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 ## [Strawberry Jam] Laser Emitter
 *`CommunalHelper/SJ/LaserEmitter`*
 
-- ### Laser Emitter (Up) [Strawberry Jam]
-- ### Laser Emitter (Down) [Strawberry Jam]
-- ### Laser Emitter (Left) [Strawberry Jam]
-- ### Laser Emitter (Right) [Strawberry Jam]
+- ### Laser Emitter (Up)
+- ### Laser Emitter (Down)
+- ### Laser Emitter (Left)
+- ### Laser Emitter (Right)
 **Color**: Colour of the laser emitted.
 
 **Color Channel**: Colour of linked zip movers that will be triggered if enabled.
@@ -1869,14 +1869,14 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 ## [Strawberry Jam] Paintbrush
 *`CommunalHelper/SJ/Paintbrush`*
 
-- ### Paintbrush (Up, Blue) [Strawberry Jam]
-- ### Paintbrush (Up, Pink) [Strawberry Jam]
-- ### Paintbrush (Down, Blue) [Strawberry Jam]
-- ### Paintbrush (Down, Pink) [Strawberry Jam]
-- ### Paintbrush (Left, Blue) [Strawberry Jam]
-- ### Paintbrush (Left, Pink) [Strawberry Jam]
-- ### Paintbrush (Right, Blue) [Strawberry Jam]
-- ### Paintbrush (Right, Pink) [Strawberry Jam]
+- ### Paintbrush (Up, Blue)
+- ### Paintbrush (Up, Pink)
+- ### Paintbrush (Down, Blue)
+- ### Paintbrush (Down, Pink)
+- ### Paintbrush (Left, Blue)
+- ### Paintbrush (Left, Pink)
+- ### Paintbrush (Right, Blue)
+- ### Paintbrush (Right, Pink)
 **Cassette Index**: The cassette color on which to fire. Defaults to Blue. The charging animation will play in the previous tick.
 
 **Kill Player**: Whether or not the beam will kill the player on contact.
@@ -1890,18 +1890,18 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 ## [Strawberry Jam] Pellet Emitter
 *`CommunalHelper/SJ/PelletEmitter`*
 
-- ### Pellet Emitter (Up, Blue) [Strawberry Jam]
-- ### Pellet Emitter (Up, Pink) [Strawberry Jam]
-- ### Pellet Emitter (Up, Both) [Strawberry Jam]
-- ### Pellet Emitter (Down, Blue) [Strawberry Jam]
-- ### Pellet Emitter (Down, Pink) [Strawberry Jam]
-- ### Pellet Emitter (Down, Both) [Strawberry Jam]
-- ### Pellet Emitter (Left, Blue) [Strawberry Jam]
-- ### Pellet Emitter (Left, Pink) [Strawberry Jam]
-- ### Pellet Emitter (Left, Both) [Strawberry Jam]
-- ### Pellet Emitter (Right, Blue) [Strawberry Jam]
-- ### Pellet Emitter (Right, Pink) [Strawberry Jam]
-- ### Pellet Emitter (Right, Both) [Strawberry Jam]
+- ### Pellet Emitter (Up, Blue)
+- ### Pellet Emitter (Up, Pink)
+- ### Pellet Emitter (Up, Both)
+- ### Pellet Emitter (Down, Blue)
+- ### Pellet Emitter (Down, Pink)
+- ### Pellet Emitter (Down, Both)
+- ### Pellet Emitter (Left, Blue)
+- ### Pellet Emitter (Left, Pink)
+- ### Pellet Emitter (Left, Both)
+- ### Pellet Emitter (Right, Blue)
+- ### Pellet Emitter (Right, Pink)
+- ### Pellet Emitter (Right, Both)
 **Pellet Speed**: The speed at which pellets will travel, in pixels per second. Defaults to 100.
 
 **Pellet Count**: The number of pellets to fire at once. Defaults to 1.
@@ -1996,7 +1996,7 @@ The available mesh types are as follows:
 ## [Strawberry Jam] Show Hitbox Trigger
 *`CommunalHelper/SJ/ShowHitboxTrigger`*
 
-- ### Show Hitbox [Strawberry Jam]
+- ### Show Hitbox
 Shows the hitboxes of specified entities while inside.
 
 **Type Names**: A comma-separated list of class names or entity SIDs of the entities to show hitboxes when player is inside the trigger.
@@ -2005,7 +2005,7 @@ Example: Celeste.Player,Celeste.CrystalStaticSpinner,Refill,FrostHelper/IceSpinn
 ## [Strawberry Jam] Oshiro Attack Time Trigger
 *`CommunalHelper/SJ/OshiroAttackTimeTrigger`*
 
-- ### Oshiro Faster Attack [Strawberry Jam]
+- ### Oshiro Faster Attack
 Toggles Oshiro attacking in his B-side pattern (every 1.916 seconds) in A-side maps.
 
 ## Affect Sprite Trigger
