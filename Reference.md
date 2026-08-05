@@ -1305,6 +1305,8 @@ e.g. "zipMover,XaphanHelper/FlagDashSwitch,templeCrackedBlock"
 
 **Order**: Manually determine what order strawberries are visually placed in on the start menu during gameplay and level select. Overrides Everest's automatic berry IDs. (Default= -1)
 
+- ### Dream Strawberry (Counts Toward Total)
+- ### Dream Strawberry (Golden)
 ## Seeker Dash Refill
 *`CommunalHelper/SeekerDashRefill`*
 
@@ -1865,6 +1867,8 @@ Booster that teleports you to the nearest of its kind, or kills you if none exis
 **Flag Name**: The name of the flag that will be set when the laser is triggered.
 
 **Sprite Name**: The name of the custom emitter sprite ID to use. Leave blank to use the default sprite.
+
+**Particle Color**: The color of the sparks created by the laser, if Emit Sparks is true.
 
 ## [Strawberry Jam] Paintbrush
 *`CommunalHelper/SJ/Paintbrush`*
