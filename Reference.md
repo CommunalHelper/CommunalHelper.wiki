@@ -2128,6 +2128,8 @@ to modify the player with. Check the CommunalHelper github wiki for notes on how
 ## Cloudscape Color Transition
 *`CommunalHelper/CloudscapeColorTransitionTrigger`*
 
+**Tag**: The styleground tag of the cloudscapes this trigger should affect. Will affect the backmost background cloudscape if left empty.
+
 **Mode**: Represents which direction in which the transition works.
 
 **Colors From**: The array of hex color codes that define the gradient at the beginning of the transition. The values must be comma-separated.
@@ -2143,7 +2145,7 @@ to modify the player with. Check the CommunalHelper github wiki for notes on how
 
 - ### Cloudscape Lightning Configuration (Enable)
 - ### Cloudscape Lightning Configuration (Disable)
-**Mode**: Represents which direction in which the transition works.
+**Tag**: The styleground tag of the cloudscapes this trigger should affect. Will affect the backmost background cloudscape if left empty.
 
 **Enable**: Whether lightning should be enabled by this trigger.
 
