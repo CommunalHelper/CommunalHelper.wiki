@@ -836,29 +836,41 @@ Does nothing if 'Below' is also enabled.
 - ### Connected Zip Mover (Normal)
 - ### Connected Zip Mover (Moon)
 - ### Connected Zip Mover (Cliffside)
-**Custom BlockTexture**: Legacy. Replace this zip mover and use Custom Skin instead. The path to the custom texture for the Connected Block, starting from Graphics/Atlases/Gameplay/objects/. A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
+**Custom BlockTexture**: Legacy. Replace this Connected Zip Mover and use Custom Skin instead. The path to the custom texture for the Connected Block, starting from Graphics/Atlases/Gameplay/objects/.
+A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
 
-**Custom Skin**: The path to a directory with custom textures for this Connected Zip Mover. This is relative to Graphics/Atlases/Gameplay. If set, this overrides the Theme option. Setting the Cliffside theme is equivalent to setting this field to objects/CommunalHelper/connectedZipMover/cliffside, and customising Colors to match.
+**Custom Skin**: The path to a directory with custom textures for this Connected Zip Mover. This is relative to Graphics/Atlases/Gameplay. If set, this overrides the Theme option.
+A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/connectedZipMover/normal/.
+Name the texture for tiles "tileset.png", the inner cog textures "arrowXX.png" (where the XX is replaced by 00 through 11), the cog sprite "cog.png", and the light sprite "lightXX.png" (where the XX is replaced by 00 through 03).
 
 **Theme**: If Custom Skin is not set, this determines the appearance of the Connected Zip Mover. This also determines the sounds used. The Cliffside theme is a custom theme.
 
 **Permanent**: Whether the Connected Zip Mover should stay completely static after stopping.
 
-**Waiting**: Whether the Connected Zip Mover should wait for the player at each node. Only useful if has more than one node.
+**Waiting**: Whether the Connected Zip Mover should wait for the player at each node. Only useful if it has more than one node.
 
-**Ticking**: Whether the Connected Zip Mover should be ticking at each node, forcing the player to reactivate it within a limited amount of time. Will return to initial position if the player doesn't reactivate it, or locks in place completely if "permanent" is on. Only useful if has more than one node.
+**Ticking**: Whether the Connected Zip Mover should be ticking at each node, forcing the player to reactivate it within a limited amount of time. Will return to initial position if the player doesn't reactivate it, or locks in place completely if Permanent is on. Only useful if it has more than one node.
 
-**Colors**: The background and rope colors for this Connected Zip Mover. Setting this value overrides the default values. This is a comma-seperated list of hex codes; the first is used as ther background color, the second as the main rope color, and the third as the lighter rope color (when present). For the Normal and Moon themes, this is 000000,663931,9b6157 by default; for the Cliffside theme, this is 171018,663931,9b6157 by default.
+**Colors**: The background and rope colors for this Connected Zip Mover. Only useful if a Custom Skin is set.
+This is a comma-seperated list of hex codes; the first is used as the background color, the second as the main rope color, and the third as the lighter rope color (when present).
+For the Normal and Moon themes, this is "000000,663931,9b6157" by default; for the Cliffside theme, this is "171018,663931,9b6157" by default.
+
+**Draw BlackBorder**: Whether to draw a black outline around this Connected Zip Mover. Only useful if a Custom Skin is set.
 
 ## Connected Swap Block
 *`CommunalHelper/ConnectedSwapBlock`*
 
-- ### Connected Swap Block (Reskinnable)
-**Custom GreenBlockTexture**: The path to the custom green variant texture for the Connected Swap Block, starting from Graphics/Atlases/Gameplay/objects/. A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
+**Custom GreenBlockTexture**: Legacy. Replace this Connected Swap Block and use Custom Skin instead. The path to the custom green variant texture for the Connected Swap Block, starting from Graphics/Atlases/Gameplay/objects/.
+A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
 
-**Custom RedBlockTexture**: The path to the custom red variant texture for the Connected Swap Block, starting from Graphics/Atlases/Gameplay/objects/. A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
+**Custom RedBlockTexture**: Legacy. Replace this Connected Swap Block and use Custom Skin instead. The path to the custom red variant texture for the Connected Swap Block, starting from Graphics/Atlases/Gameplay/objects/.
+A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
 
-**Theme**: The appearance of the Connected Swap Block.
+**Custom Skin**: The path to a directory with custom textures for this Connected Swap Block. This is relative to Graphics/Atlases/Gameplay. If set, this overrides the Theme option.
+A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/connectedSwapBlock/normal/.
+Name the texture for tiles "tilesetRed.png" and "tilesetGreen.png", the center sprite textures "centerRedXX.png" and "centerGreenXX.png" (where the XX is replaced by 00 through 03), and the path outline sprite "target.png".
+
+**Theme**: If Custom Skin is not set, this determines the appearance of the Connected Swap Block.
 
 ## Connected Move Block
 *`CommunalHelper/ConnectedMoveBlock`*
@@ -867,24 +879,50 @@ Does nothing if 'Below' is also enabled.
 - ### Connected Move Block (Down)
 - ### Connected Move Block (Left)
 - ### Connected Move Block (Right)
-- ### Connected Move Block (Reskinnable)
-- ### Connected Move Block (Flag-controlled)
-**Move Speed**: The speed at which the block moves (accepts any number).
+**Move Speed=The speed at which the block moves in pixels per second (accepts any number; "Slow" = 60, "Fast"**: The speed at which the block moves in pixels per second (accepts any number; "Slow" = 60, "Fast" = 75).
 
 **Direction**: The direction in which the Connected Move Block should travel.
 
-**Custom BlockTexture**: The path to the custom texture for the Connected Block, starting from Graphics/Atlases/Gameplay/objects/. A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
-For adding arrow textures, name the texture for tiles "tileset.png", the arrow textures "arrowXX.png" (00 thru 08), and the breaking "X" sprite as "x.png".
-
-**Custom SoundEffect**: The path to the custom sound effect for the Connected Block.
-
-**Idle Color**: The color of the arrow when not moving.
+**Idle Color**: The color of the arrow when not idle.
 
 **Pressed Color**: The color of the arrow when moving.
 
 **Break Color**: The color of the arrow when breaking.
 
-**Outline**: Gives this Move Block an outline.
+**Custom BlockTexture**: Legacy. Replace this Connected Move Block and use Custom Skin instead. The path to the custom texture for the Connected Block, starting from Graphics/Atlases/Gameplay/objects/.
+A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/customConnectedBlock. The filename should NOT include the file extension (.png).
+
+**Custom Skin**: The path to a directory with custom textures for this Connected Move Block. This is relative to Graphics/Atlases/Gameplay.
+A template is provided in Mods/CommunalHelper/Graphics/Atlases/Gameplay/objects/CommunalHelper/connectedMoveBlock/.
+Name the texture for tiles "tileset.png", the arrow textures "arrowXX.png" (where the XX is replaced by 00 through 07), the breaking "X" sprite "x.png", and the debris "debris.png".
+
+**Custom SoundEffect**: The path to the custom sound effects for the Connected Move Block.
+For example, if the value of this field is "customSoundEffect", the block will look for events named "event:/customSoundEffect_activate" (for activation), "event:/customSoundEffect_move_loop" (for moving), "event:/customSoundEffect_break" (for breaking), "event:/customSoundEffect_reform_begin" (for starting to reform) and "event:/customSoundEffect_reappear" (for finishing reforming).
+These events are expected to be in the same format as the vanilla ones, so make sure to keep any event parameters intact.
+
+**No ArrowSprite**: Whether to not display any arrow sprites for this Connected Move Block.
+
+**No BreakingSprite**: Whether to not display any breaking "X" sprites for this Connected Move Block.
+
+**No Debris**: Whether this Connected Move Block should not spawn debris when it breaks.
+
+**Outline**: Gives this Connected Move Block an outline.
+
+**Activator Flags**: A list of sets of flags. When all in a set are on (or off, and preceded by "!"), the Connected Move Block will activate.
+The flag "_pressed" is considered to be on when the player is riding the block. This is the only set by default.
+Sets are separated by "|" and flags in a set are separated by ",".
+
+**Breaker Flags**: A list of sets of flags. When all in a set are on (or off, and preceded by "!"), the Connected Move Block will immediately break.
+The flag "_obstructed" is considered to be on when the block is obstructed (and not broken) by a solid or screen edge. This is the only set by default.
+Sets are separated by "|" and flags in a set are separated by ",".
+
+**On ActivateFlags**: A list of flags to be enabled (or disabled when preceded by "!", or toggled when preceded by "~") when the Connected Move Block activates.
+
+**On BreakFlags**: A list of flags to be enabled (or disabled when preceded by "!", or toggled when preceded by "~") when the Connected Move Block breaks.
+
+**Barrier BlocksFlags**: If true, the Connected Move Block's On Break Flags will not be set if the block breaks inside a seeker barrier.
+
+**Wait ForFlags**: If true, the Connected Move Block will not appear until all of its sets of Breaker Flags are disabled.
 
 **Crash Time**: The time it takes for this Connected Move Block to break when hitting a solid in seconds.
 
@@ -892,12 +930,9 @@ For adding arrow textures, name the texture for tiles "tileset.png", the arrow t
 
 **Shake OnCollision**: Whether this Connected Move Block should start shaking if it collides with a solid for longer than the default break time.
 
-**No Debris**: Whether this Connected Move Block should not spawn debris when it breaks.
+**Redirect IsPersistent**: Whether the effects of any Move Block Redirects on this Connected Move Block should persist after this block breaks and respawns.
 
-**Redirect IsPersistent**: Whether the effects of any Move Block Redirects on this block should persist after this block breaks and respawns.
-
-**Ignore**: Comma-separated list of entity placement names to ignore.
-e.g. "zipMover,XaphanHelper/FlagDashSwitch,templeCrackedBlock"
+**Ignore**: Comma-separated list of entity placement names to ignore during movement, e.g. "zipMover,XaphanHelper/FlagDashSwitch,templeCrackedBlock".
 
 ## Connected Temple Cracked Block
 *`CommunalHelper/ConnectedTempleCrackedBlock`*
