@@ -1681,6 +1681,28 @@ Requires a Blackhole in the background, does not work if it is in the foreground
 
 **Bloom OffsetY**: The Y offset from the entity's position at which to place the BloomPoint.  Defaults to 0.
 
+**Light OccluderWhitelist**: A comma-separated list of fully qualified entity class names or entity SIDs to apply LightOccludes to.  Defaults to empty string.
+
+**Light OccluderBlacklist**: A comma-separated list of fully qualified entity class names or entity SIDs to remove LightOccludes from.  Defaults to empty string.
+
+**Light OccluderOffsetX**: The X offset from the entity's position at which to place the LightOcclude.  Defaults to 0.
+
+**Light OccluderOffsetY**: The Y offset from the entity's position at which to place the LightOcclude.  Defaults to 0.
+
+**Light OccluderWidth**: The width of the applied LightOcclude.  Defaults to 16.
+
+**Light OccluderHeight**: The height of the applied LightOcclude.  Defaults to 16.
+
+**Use EntityBoundsForLightOccluders**: Whether to ignore the offset and width/height options for light occluders and use the affected entities' width and height instead.
+
+**Light OccluderAlpha**: The opacity of the light occluder, ranging from 0 (no effect) to 1 (blocks all light).  Defaults to 1.
+
+**Effect CutoutWhitelist**: A comma-separated list of fully qualified entity class names or entity SIDs to apply EffectCutouts to.  Defaults to empty string.
+
+**Effect CutoutBlacklist**: A comma-separated list of fully qualified entity class names or entity SIDs to remove EffectCutouts from.  Defaults to empty string.
+
+**Effect CutoutAlpha**: The opacity of the effect cutout, ranging from 0 (no effect) to 1 (blocks all bloom and displacement).  Defaults to 1.
+
 **Death AnimationIds**: A list of animation IDs to treat as "death" animations, that is, when the targeted entities' Sprites start playing one of these animations, their light/bloom will fade out.
 
 **Respawn AnimationIds**: A list of animation IDs to treat as "respawn" animations, that is, when the targeted entities' Sprites start playing one of these animations, their light/bloom will fade back in.
