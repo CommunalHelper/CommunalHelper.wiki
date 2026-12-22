@@ -100,6 +100,9 @@
 - [[Strawberry Jam] Laser Emitter](#strawberry-jam-laser-emitter)
 - [[Strawberry Jam] Paintbrush](#strawberry-jam-paintbrush)
 - [[Strawberry Jam] Pellet Emitter](#strawberry-jam-pellet-emitter)
+- [[SSC26] Weight and Chain](#ssc26-weight-and-chain)
+- [[SSC26] Weight Magnet](#ssc26-weight-magnet)
+- [[SSC26] Pinwheel Block](#ssc26-pinwheel-block)
 - [---------------------- TRIGGERS --------------------------](#-----------------------triggers---------------------------)
 - [[Strawberry Jam] Show Hitbox Trigger](#strawberry-jam-show-hitbox-trigger)
 - [[Strawberry Jam] Oshiro Attack Time Trigger](#strawberry-jam-oshiro-attack-time-trigger)
@@ -855,7 +858,9 @@ Name the texture for tiles "tileset.png", the inner cog textures "arrowXX.png" (
 This is a comma-seperated list of hex codes; the first is used as the background color, the second as the main rope color, and the third as the lighter rope color (when present).
 For the Normal and Moon themes, this is "000000,663931,9b6157" by default; for the Cliffside theme, this is "171018,663931,9b6157" by default.
 
-**Draw BlackBorder**: Whether to draw a black outline around this Connected Zip Mover. Only useful if a Custom Skin is set.
+**Outline**: Whether to draw a black outline around this Connected Zip Mover. Only useful if a Custom Skin is set.
+
+**Shadow**: Whether to draw a shadow under the rope for this Connected Zip Mover. Only useful if a Custom Skin is set.
 
 ## Connected Swap Block
 *`CommunalHelper/ConnectedSwapBlock`*
@@ -1168,6 +1173,8 @@ Defaults to empty string, which means that there is no counter and only the firs
 **Select NextHint**: If true, the selector defined in selectorCounter will be automatically incremented when a hint is shown. Defaults to false.
 
 **Flag WhileReading**: This flag will be true while a hint is being read.
+
+**Only IfFlag**: If set, the hint will only appear in the pause menu while the given flag is true.
 
 ## Input Flag Controller
 *`CommunalHelper/InputFlagController`*
@@ -1508,6 +1515,8 @@ Does nothing if "Cassette Index" is set to "None".
 
 **Move OnCassetteTick**: Whether this block will move to the next node at the end of the current cassette tick if it has not already been activated.
 Does nothing if "Cassette Index" is set to "None".
+
+**Dream JumpActivated**: Whether this Charged Aero Block will boost the player when performing a dream jump out of it via Dream Tunnel Dash.
 
 ## Aero Block Slingshot
 *`CommunalHelper/AeroBlockSlingshot`*
@@ -2052,6 +2061,32 @@ The available mesh types are as follows:
 **Highlight Strength**: The edge highlight strength of this entity, between 0 (no edge highlight) and 1 (full edge highlight).
 
 **Rainbow Mix**: The rainbow mix strength of this entity, between 0 (no rainbow) and 1 (full rainbow).
+
+## [SSC26] Weight and Chain
+*`CommunalHelper/WeightAndChain`*
+
+- ### Weight and Chain
+**Intro**: If set, the weight will spawn invisible and inactive. This is only useful if you have a cutscene that manipulates it from code.
+
+## [SSC26] Weight Magnet
+*`CommunalHelper/WeightMagnet`*
+
+- ### Magnet
+**Direction**: The direction the magnet is pointed
+
+**Field Distance**: The distance the magnetic field extends from the magnet
+
+## [SSC26] Pinwheel Block
+*`CommunalHelper/PinwheelBlock`*
+
+- ### Pinwheel Block
+**Group**: Blocks with the same anchor position and the same group number will move together when any of them are dashed.
+
+**Move Time**: The amount of time it takes the block to move to its new position
+
+**Rotation Degrees**: The amount of rotation, in degrees, to move when dashed
+
+**Textures Path**: The directory within Graphics/Atlases/Gameplay containing custom textures for the block. Expects the directory to contain [block.png | 24x24] a 9-patch texture for the block [block-anchor.png | 16x16] the sprite that covers the spot where the arm connects to the block [pinwheel-anchor.png | 16x16] the sprite that covers the pinwheel anchor point [connector00.png ~ connectorXX.png | 16x16, ] Frames for arm segments; the frames will advance forward or backward as the pinwheel rotates.
 
 ## ---------------------- TRIGGERS --------------------------
 ## [Strawberry Jam] Show Hitbox Trigger
